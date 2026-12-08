@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "status": "confirmed",
+  "spec_ref": {
+    "id": "forward-lf-affinity-key",
+    "sha256": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1",
+    "scenario_sha256": "sha256:5f5948b4e6aeee8e2d167a40329bc9386565358d95e54b6fd3148c14b679ad6f"
+  },
+  "scenario": {
+    "requirement": "REQ-foreign-control-key-rejected",
+    "name": "A prompt-cache key with a NUL character",
+    "manual": []
+  },
+  "dependencies": [
+    {
+      "name": "the network between two replicas",
+      "mode": "simulated",
+      "stand_in": "the service `wire`, an HTTP/1.1 relay that passes each request on unchanged and records it with the owner's answer"
+    },
+    {
+      "name": "what the owner's bridge route calls in production: the client API-key lookup, the durable-bridge anchor lookup, account selection and the upstream Responses call",
+      "mode": "simulated",
+      "stand_in": "code in the kit's replica.py that accepts every forward the route hands on and answers with a two-event stream naming the affinity kind and key it was handed"
+    },
+    {
+      "name": "the bridge signing key both replicas share",
+      "mode": "frozen",
+      "stand_in": "a fixed synthetic key file from the kit, mounted into `main`"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "intent": "REQ-foreign-control-key-rejected",
+      "then": "the attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "expect": "the attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "role": "gating"
+    },
+    {
+      "id": "c2",
+      "intent": "REQ-foreign-control-key-rejected",
+      "then": "the owner receives no request",
+      "expect": "the owner receives no request",
+      "role": "gating",
+      "absence": true
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "refused-under-another-code",
+      "origin": "review",
+      "note": "The origin refuses the prompt-cache key with the NUL character with status 400 but under an error code of its own, `bridge_forward_invalid_affinity_key`, and sends nothing to the owner.",
+      "then": "the attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "expect": {
+        "c1": "fail",
+        "c2": "pass"
+      }
+    },
+    {
+      "name": "refused-after-sending",
+      "origin": "review",
+      "note": "The origin answers its caller with its own 400 `bridge_forward_invalid` refusal, but only after it has sent the forward with the NUL key to the owner, which received and served it.",
+      "then": "the owner receives no request",
+      "expect": {
+        "c1": "pass",
+        "c2": "fail"
+      }
+    }
+  ]
+}

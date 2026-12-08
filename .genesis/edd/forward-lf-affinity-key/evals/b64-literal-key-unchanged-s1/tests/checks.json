@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1",
+  "status": "confirmed",
+  "spec_ref": {
+    "id": "forward-lf-affinity-key",
+    "sha256": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1",
+    "scenario_sha256": "sha256:64b2e12bfe1006d023082d8ce79294ff7ae3dae91a6ac927effa1404e04e38a1"
+  },
+  "scenario": {
+    "requirement": "REQ-b64-literal-key-unchanged",
+    "name": "A client key that starts with b64:",
+    "manual": []
+  },
+  "dependencies": [
+    {
+      "name": "the network between two replicas",
+      "mode": "simulated",
+      "stand_in": "the service `wire`, an HTTP/1.1 relay that passes each request on unchanged and records it with the owner's answer"
+    },
+    {
+      "name": "what the owner's bridge route calls in production: the client API-key lookup, the durable-bridge anchor lookup, account selection and the upstream Responses call",
+      "mode": "simulated",
+      "stand_in": "code in the kit's replica.py that accepts every forward the route hands on and answers with a two-event stream naming the affinity kind and key it was handed"
+    },
+    {
+      "name": "the bridge signing key both replicas share",
+      "mode": "frozen",
+      "stand_in": "a fixed synthetic key file from the kit, mounted into `main`"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "intent": "REQ-b64-literal-key-unchanged",
+      "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `b64:c2lkLTEyMw==`",
+      "expect": "the forward's `x-codex-bridge-affinity-key` header is exactly `b64:c2lkLTEyMw==`",
+      "role": "gating"
+    },
+    {
+      "id": "c2",
+      "intent": "REQ-b64-literal-key-unchanged",
+      "then": "the owner authenticates the forward",
+      "expect": "the owner authenticates the forward",
+      "role": "gating"
+    },
+    {
+      "id": "c3",
+      "intent": "REQ-b64-literal-key-unchanged",
+      "then": "the affinity key the owner reads is exactly `b64:c2lkLTEyMw==`",
+      "expect": "the affinity key the owner reads is exactly `b64:c2lkLTEyMw==`",
+      "role": "gating"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "literal-key-escaped-on-the-wire",
+      "origin": "review",
+      "note": "The origin escapes the client's key and sends `b64:YjY0OmMybGtMVEV5TXc9PQ==` in `x-codex-bridge-affinity-key`; the owner undoes the escape, authenticates the forward and reads `b64:c2lkLTEyMw==`.",
+      "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `b64:c2lkLTEyMw==`",
+      "expect": {
+        "c1": "fail",
+        "c2": "pass",
+        "c3": "pass"
+      }
+    },
+    {
+      "name": "owner-decodes-literal-key-and-refuses",
+      "origin": "review",
+      "note": "The origin sends the key unchanged and signed for it, but the owner takes the leading `b64:` for an encoding, decodes the key to `sid-123`, finds the signature does not cover it and answers 400 `bridge_forward_invalid`, so it hands no key on.",
+      "then": "the owner authenticates the forward",
+      "expect": {
+        "c1": "pass",
+        "c2": "fail",
+        "c3": "unknown"
+      }
+    },
+    {
+      "name": "owner-hands-on-decoded-key",
+      "origin": "review",
+      "note": "The origin sends the key unchanged and the owner authenticates the forward, then takes the leading `b64:` for an encoding and reads the key as `sid-123`.",
+      "then": "the affinity key the owner reads is exactly `b64:c2lkLTEyMw==`",
+      "expect": {
+        "c1": "pass",
+        "c2": "pass",
+        "c3": "fail"
+      }
+    }
+  ]
+}

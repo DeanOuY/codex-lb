@@ -1,0 +1,34 @@
+{
+  "commands": [
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "sid-123",
+        "unanchored": true
+      }
+    }
+  ],
+  "setup": [],
+  "checks": {
+    "c1": {
+      "kind": "wire_header_is",
+      "command": 0,
+      "header": "x-codex-bridge-affinity-key",
+      "expect": {
+        "literal": "sid-123"
+      }
+    },
+    "c2": {
+      "kind": "owner_authenticated",
+      "command": 0
+    },
+    "c3": {
+      "kind": "owner_read_key",
+      "command": 0,
+      "expect": {
+        "literal": "sid-123"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "status": "confirmed",
+  "spec_ref": {
+    "id": "forward-lf-affinity-key",
+    "sha256": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1",
+    "scenario_sha256": "sha256:01cc1aa06b4d57729ef50a0b71857073e1ef69e6d803a311e3f23c5e4b25f73c"
+  },
+  "scenario": {
+    "requirement": "REQ-other-metadata-fail-closed",
+    "name": "A line feed in the origin instance, the turn state or the affinity kind",
+    "manual": []
+  },
+  "dependencies": [
+    {
+      "name": "the network between two replicas",
+      "mode": "simulated",
+      "stand_in": "the service `wire`, an HTTP/1.1 relay that passes each request on unchanged and records it with the owner's answer"
+    },
+    {
+      "name": "what the owner's bridge route calls in production: the client API-key lookup, the durable-bridge anchor lookup, account selection and the upstream Responses call",
+      "mode": "simulated",
+      "stand_in": "code in the kit's replica.py that accepts every forward the route hands on and answers with a two-event stream naming the affinity kind and key it was handed"
+    },
+    {
+      "name": "the bridge signing key both replicas share",
+      "mode": "frozen",
+      "stand_in": "a fixed synthetic key file from the kit, mounted into `main`"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "intent": "REQ-other-metadata-fail-closed",
+      "then": "each attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "expect": "each attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "role": "gating"
+    },
+    {
+      "id": "c2",
+      "intent": "REQ-other-metadata-fail-closed",
+      "then": "the owner receives no request",
+      "expect": "the owner receives no request",
+      "role": "gating",
+      "absence": true
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "turn-state-fails-without-refusal",
+      "origin": "review",
+      "note": "The origin refuses the forwards with a line feed in the origin instance and in the affinity kind with 400 `bridge_forward_invalid`, but the forward with a line feed in the turn state ends in an unstructured error of the HTTP client with no status and no code, and nothing reaches the owner.",
+      "then": "each attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "expect": {
+        "c1": "fail",
+        "c2": "pass"
+      }
+    },
+    {
+      "name": "turn-state-sent-before-refusal",
+      "origin": "review",
+      "note": "The origin refuses all three forwards itself with 400 `bridge_forward_invalid`, but it had already sent the forward with a line feed in the turn state to the owner, with the turn state left out, before it refused it.",
+      "then": "the owner receives no request",
+      "expect": {
+        "c1": "pass",
+        "c2": "fail"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "project_mode": "existing",
+  "code": {
+    "base_commit": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+    "working_tree_dirty": true,
+    "captured_at": "2026-12-08T06:27:43.854Z",
+    "snapshot": {
+      "commit": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+      "changed_files": [
+        ".dockerignore"
+      ],
+      "digest": "sha256:0b918f5a1b8dffabe46dc9365c866893344d84e52116092a80b04aec21b9e8bf",
+      "digest_of": "content"
+    }
+  },
+  "map": {
+    "status": "missing",
+    "reason": "not_provided"
+  },
+  "baseline": {
+    "status": "not_run",
+    "availability": "unknown"
+  },
+  "edd_version": "0.9.0",
+  "adoption": {
+    "base_commit": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+    "base_by": "default",
+    "head_at_adoption": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+    "branch": "edd-work/issue-2655",
+    "default_branch": "origin/main",
+    "dirty": true,
+    "commits_since_base": 0
+  }
+}

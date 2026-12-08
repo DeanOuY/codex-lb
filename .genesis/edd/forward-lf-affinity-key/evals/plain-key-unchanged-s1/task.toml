@@ -1,0 +1,16 @@
+schema_version = "1.4"
+
+[task]
+name = "genesis-edd/forward-lf-affinity-key--plain-key-unchanged-s1"
+description = "REQ-plain-key-unchanged A key that is safe in a header is sent as it is today: A plain session key"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0

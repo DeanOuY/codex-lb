@@ -1,0 +1,61 @@
+{
+  "commands": [
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "control-key",
+        "unanchored": true
+      }
+    },
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "sid-123",
+        "unanchored": true,
+        "origin_instance": "replica-origin\nx"
+      }
+    },
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "sid-123",
+        "turn_state": "http_turn\nx",
+        "unanchored": false
+      }
+    },
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session\nheader",
+        "affinity_key": "sid-123",
+        "unanchored": true
+      }
+    }
+  ],
+  "setup": [
+    0
+  ],
+  "checks": {
+    "c1": {
+      "kind": "origin_refused",
+      "commands": [
+        1,
+        2,
+        3
+      ],
+      "status": 400,
+      "code": "bridge_forward_invalid"
+    },
+    "c2": {
+      "kind": "owner_received_nothing",
+      "commands": [
+        1,
+        2,
+        3
+      ]
+    }
+  }
+}

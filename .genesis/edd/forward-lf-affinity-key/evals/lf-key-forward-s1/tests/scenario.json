@@ -1,0 +1,41 @@
+{
+  "commands": [
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "control-key",
+        "turn_state": "http_turn_control",
+        "unanchored": false
+      }
+    },
+    {
+      "run": "forward",
+      "input": {
+        "thread_id": "eval-thread-0001",
+        "turn_state": "http_turn_eval-0001",
+        "unanchored": false
+      }
+    }
+  ],
+  "setup": [
+    0
+  ],
+  "checks": {
+    "c1": {
+      "kind": "origin_sent",
+      "command": 1
+    },
+    "c2": {
+      "kind": "owner_authenticated",
+      "command": 1
+    },
+    "c3": {
+      "kind": "owner_read_key",
+      "command": 1,
+      "expect": {
+        "origin_key": true
+      }
+    }
+  }
+}

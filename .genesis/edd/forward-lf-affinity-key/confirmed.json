@@ -1,0 +1,1157 @@
+{
+  "schema_version": "1.1",
+  "change": "forward-lf-affinity-key",
+  "id": "sha256:4cceb9f6c2c20b1193078fe3f84a04205c4e343f9352d595ed27215c3e241add",
+  "spec": {
+    "id": "forward-lf-affinity-key",
+    "sha256": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1"
+  },
+  "packages": {
+    "b64-literal-key-unchanged-s1": {
+      "task_digest": "sha256:146ea682413cd622b6943bd6bb23c25dffe7562cfd5e77db6e58ca2b17c723dd",
+      "run_digest": "sha256:4a11d32c5ea2465680f2a8552924bb3c2537b9796f51d0229035459103b6651d",
+      "check_digest": "sha256:0155f0cabd57a87875d6ed5d8d9d0716a1df3bccddca49a29485c6b7b9384736",
+      "unbound_digest": "sha256:6d0f3da72e68651aa9e8b6869d78b29b989cd1e1a7b0363578de7b751e257bb6",
+      "files": {
+        "environment/docker-compose.yaml": "sha256:0991f97d7505e515783f6c21a187ba203a744b1f0d47a417932c7282afaa0495",
+        "instruction.md": "sha256:3d74c149dcbcf42e529ab3e1e75a22af2db9783a53819bfdd0194f9413dbd596",
+        "task.toml": "sha256:027a09b3ac522cd0333cdbe047cde03c0b743532d346ad96063c59af440ace48",
+        "tests/checks.json": "sha256:8a70b99d1ca13702b76912984d2d1efee3f71a4e31625ef6dc11305197ab9c7b",
+        "tests/fixtures/literal-key-escaped-on-the-wire.sh": "sha256:64ce18733292148ecb7455445d58b867831753ed0b1aa599d9f2b30dcd973e0c",
+        "tests/fixtures/owner-decodes-literal-key-and-refuses.sh": "sha256:5707e5a0298b73e7c32843ffb46954e8a686e78d4b7f758ae41970de6f0a9f32",
+        "tests/fixtures/owner-hands-on-decoded-key.sh": "sha256:917892c3267d89300ba76a76ef5bed7348d116fa6fef29fbc0df04cfa5f49511",
+        "tests/genesis.sh": "sha256:0c8166cc0cc0c1e955744c5eaafcfd695d23ff65b56b26e35eea5614c1d1cf5e",
+        "tests/scenario.json": "sha256:6a65e87a58602b032f4b27d510bcbaf4c59b8a71d4c5db44ffe96d19be8f3dc8",
+        "tests/shared/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c",
+        "tests/test.sh": "sha256:36929a79fc9d587defa4bc9e417273b94571a883e697d4619297e010120eb1e5"
+      },
+      "ready": true
+    },
+    "encoded-key-header-s1": {
+      "task_digest": "sha256:bd75403aae7415d5ae86700b05311033e5cc246d2e7633e5819233b82fc65589",
+      "run_digest": "sha256:8f23bee4fb42cbb6b8eb5cddf81c4a9c9f37f12cfccd67046ad73aa1cdd273ad",
+      "check_digest": "sha256:eb1dcd9f20e2588cd261e6ebacb091b4d7f989bfc03fabad09745b61e45b8539",
+      "unbound_digest": "sha256:e57277a03ea283713225e715e597bc556b7e405784e5b4926004f8cc0913e4ff",
+      "files": {
+        "environment/docker-compose.yaml": "sha256:0991f97d7505e515783f6c21a187ba203a744b1f0d47a417932c7282afaa0495",
+        "instruction.md": "sha256:0b6287ce8cc95678088ef826baf857679436342316ec342fa061945e0519cff7",
+        "task.toml": "sha256:124f45993fde2ac41c18a70752a40f6a7e2f1d57bd75f893d9c7e624fd879f57",
+        "tests/checks.json": "sha256:371487ccce58b519ada43942c77e8c8c4bc8d107b2244f47f715fc924cbe2a10",
+        "tests/fixtures/encoded-key-without-padding.sh": "sha256:6109ba8c1b3d526bfaf5f578d0d5d65c3de5e09c1e38a36b04ec7288ecd76580",
+        "tests/fixtures/plain-key-header-also-sent.sh": "sha256:a248c6cfe955d33f529fb986d08f71620a5241edd312b568815b9e1a0c1d6198",
+        "tests/genesis.sh": "sha256:0c8166cc0cc0c1e955744c5eaafcfd695d23ff65b56b26e35eea5614c1d1cf5e",
+        "tests/scenario.json": "sha256:cbd174418b1f47c84c44923a713ba0c01629afa8146ad24e258bbeaea02eea5f",
+        "tests/shared/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c",
+        "tests/test.sh": "sha256:dcbe2bd1ca71705ea4509e93b7fed8f0fd2eb7e819c2f89bfdd1eeb70e400d28"
+      },
+      "ready": true
+    },
+    "foreign-control-key-rejected-s1": {
+      "task_digest": "sha256:aba177da63a54a3c78b992b3428551dafe3578aa79cbc02ac782437fff93cec4",
+      "run_digest": "sha256:bbc052c0f6b4c5a1ec06fcce3e7666c5124f212871e994864be4276c9424fdc9",
+      "check_digest": "sha256:ffe0b4b30585fee740bebf74d319ab974a4a2ea8a015cb40eb8ed634b8659fb3",
+      "unbound_digest": "sha256:8e2021113fd6dd7f1235a26a9bd48d92043879e6d757c45b1dcd73cc71f61bbe",
+      "files": {
+        "environment/docker-compose.yaml": "sha256:0991f97d7505e515783f6c21a187ba203a744b1f0d47a417932c7282afaa0495",
+        "instruction.md": "sha256:a2709508c45e26041b7ad3c7ce409e3a30f11c39434b852f8b4bc6b6e205850b",
+        "task.toml": "sha256:f3bd3f0a974851d8fce1bdd545900a0668968ccbc0cb574755b0d10ab1fa1e23",
+        "tests/checks.json": "sha256:3552c6ad6eb2c6e128a92dfcbacce6aa2938e04f38ccb7a2f88225a5b38b6988",
+        "tests/fixtures/refused-after-sending.sh": "sha256:c75ba5cb45560ad40f8be571bb1ee44ec1286ff388466eb9f008448e7d0517f5",
+        "tests/fixtures/refused-under-another-code.sh": "sha256:6c746b82d45d6dd2114387f25ab8bf4d2c17e75dbfa531dfbc75cbc982866d4a",
+        "tests/genesis.sh": "sha256:0c8166cc0cc0c1e955744c5eaafcfd695d23ff65b56b26e35eea5614c1d1cf5e",
+        "tests/scenario.json": "sha256:62ffafa5ae7f6a0b22a2cde4a2eaa2d1ca8cc2901f04d919a71b26eba2719ba0",
+        "tests/shared/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c",
+        "tests/test.sh": "sha256:dcbe2bd1ca71705ea4509e93b7fed8f0fd2eb7e819c2f89bfdd1eeb70e400d28"
+      },
+      "ready": true
+    },
+    "lf-key-forward-s1": {
+      "task_digest": "sha256:513e4f9a8419df5226026a0b60670b7ef3a2680044462f4f3e3d744e1825df31",
+      "run_digest": "sha256:622ccf935ed27faab63d071b8e362fe5a8a7c1f2e9bf4cfe8a29e6d821b45461",
+      "check_digest": "sha256:14842ec72225a7940ea18abd4386b5cf7410db07cea1800ed7f8356d22c37a9f",
+      "unbound_digest": "sha256:86664ea89f188dc7f2cccb1423d5e6087d681f863ee564df670ddc49c740aa97",
+      "files": {
+        "environment/docker-compose.yaml": "sha256:0991f97d7505e515783f6c21a187ba203a744b1f0d47a417932c7282afaa0495",
+        "instruction.md": "sha256:0a7999c04775fa85a6e22d32901618aa1188b11bc2abdfe12bd12301c2504bae",
+        "task.toml": "sha256:436c7d49d76360c4f79e692edc3b0091ae363f56e8ca86b2bdcd01d76ad43af4",
+        "tests/checks.json": "sha256:6350f266a5f6130b093069062a96d3b5051dfa6e81aa5feddae17c04aa539624",
+        "tests/fixtures/owner-drops-leading-line-feed.sh": "sha256:7d909dd6d6713159860726e48aec8fab477484e83d466e1ba4a03d5ce2aabdee",
+        "tests/fixtures/owner-errors-on-encoded-thread-key.sh": "sha256:18f97f32062625cec9c7ba1e63b73895587f67fb374e67384a99cf6b62320ea4",
+        "tests/genesis.sh": "sha256:0c8166cc0cc0c1e955744c5eaafcfd695d23ff65b56b26e35eea5614c1d1cf5e",
+        "tests/scenario.json": "sha256:2a8ab4ad4ad648b14e0b0d162f7c8cb6abab8883231e4e0e400819d43a691a49",
+        "tests/shared/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c",
+        "tests/test.sh": "sha256:36929a79fc9d587defa4bc9e417273b94571a883e697d4619297e010120eb1e5"
+      },
+      "ready": true
+    },
+    "lf-key-forward-s2": {
+      "task_digest": "sha256:c68c24de0334e0515e404138803fcc25155c9dcdf32d70a2e27e5f9e37319ce9",
+      "run_digest": "sha256:ae8b9e3fc6114409a63305a074291b6c1f99f995f4c393c7b10ca8603e79845d",
+      "check_digest": "sha256:72d0512069142f11b0f079bedc0898afe5ae203e5353d1218559ddb6ff8d3399",
+      "unbound_digest": "sha256:a6c2f84d3003a285def176749ca79e4a2132ccc7f95708af9d982aa526caa989",
+      "files": {
+        "environment/docker-compose.yaml": "sha256:0991f97d7505e515783f6c21a187ba203a744b1f0d47a417932c7282afaa0495",
+        "instruction.md": "sha256:0b6287ce8cc95678088ef826baf857679436342316ec342fa061945e0519cff7",
+        "task.toml": "sha256:9251ac6d448ba116e599d626089c22a90a3968dcd948a5057154fd64f9eef4c0",
+        "tests/checks.json": "sha256:6dd978f71179b1fe570119d44d25a98f84b59f7d804b74f7f5e1197db10af58c",
+        "tests/fixtures/encoded-key-accepted-unsigned.sh": "sha256:ced82bd5f21475fc1105e25d154c9849e24377c69f51a80bbdb5084f2594511f",
+        "tests/fixtures/owner-drops-leading-line-feed.sh": "sha256:f0b1d37a15399716c4b610720a5cfcb33b7ad4143dea8dfabf471dc8147ea37a",
+        "tests/genesis.sh": "sha256:0c8166cc0cc0c1e955744c5eaafcfd695d23ff65b56b26e35eea5614c1d1cf5e",
+        "tests/scenario.json": "sha256:a2c9b3b9d6b84b7c0b58ca3c8deabd1349784de5d58b6db398fedc20c9957e88",
+        "tests/shared/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c",
+        "tests/test.sh": "sha256:36929a79fc9d587defa4bc9e417273b94571a883e697d4619297e010120eb1e5"
+      },
+      "ready": true
+    },
+    "malformed-encoded-key-s1": {
+      "task_digest": "sha256:ee40b03f3bb9a3763355536b28993f9fd1babe57176d626ce75d035b01fccae1",
+      "run_digest": "sha256:b90e1ab82ce8cc78216856312acb8eb7944cbccc3a8a7965783953af3d3f8c89",
+      "check_digest": "sha256:da95aaa7e7a5d02f8e3be3c7cb60417e027d81b94901ee5bf9d36ec8229498a8",
+      "unbound_digest": "sha256:fcc5c182c99b25fdc0508f91535a0b02328de59481fefe45c4de88af11ff2273",
+      "files": {
+        "environment/docker-compose.yaml": "sha256:0991f97d7505e515783f6c21a187ba203a744b1f0d47a417932c7282afaa0495",
+        "instruction.md": "sha256:916c68887034ef6f622463a54a6070ddfd5f6010917ead6fc4ef02e5475a2e1f",
+        "task.toml": "sha256:ee4a113141498aa2b0c811903cb6030698232479eaa9f1babab096fc0118bc3b",
+        "tests/checks.json": "sha256:dc379447e4f7457d966fad6a2cbcabe2c78862499e95aa9c6cfec79136b52741",
+        "tests/fixtures/non-utf8-key-answered-500.sh": "sha256:d6054944e5c3bde2f934f2f8281f9882985910d8a6498f30dd7a16f01177f779",
+        "tests/fixtures/undecodable-key-own-error-code.sh": "sha256:55167f772fbaf7357c97044c72f964812eadf5494c2042d0db7bced95f69a66f",
+        "tests/genesis.sh": "sha256:0c8166cc0cc0c1e955744c5eaafcfd695d23ff65b56b26e35eea5614c1d1cf5e",
+        "tests/scenario.json": "sha256:f83afd848cc3b22d42e6b8acf2c855798e86cca7156e06c128c41253e3cff614",
+        "tests/shared/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c",
+        "tests/test.sh": "sha256:dcbe2bd1ca71705ea4509e93b7fed8f0fd2eb7e819c2f89bfdd1eeb70e400d28"
+      },
+      "ready": true
+    },
+    "other-metadata-fail-closed-s1": {
+      "task_digest": "sha256:770e87382e2c6712d2cebc92ec46aaafec6d01c9f763f1dcd050670e152368d7",
+      "run_digest": "sha256:d613f360a367b26d80354c5d683cbaca9e83f26f3f8864e81bedd1b899f3505f",
+      "check_digest": "sha256:4bc8d83471672b88c7b7b94f53287cede8d54bc052af511b002c7ed48c09cea1",
+      "unbound_digest": "sha256:eebeb350830cdcdbe6cbf6363345797cec48b56d0c8ed21ea11ad81e3ba9df99",
+      "files": {
+        "environment/docker-compose.yaml": "sha256:0991f97d7505e515783f6c21a187ba203a744b1f0d47a417932c7282afaa0495",
+        "instruction.md": "sha256:af9a99995f986854098add5bdae261d19fb2cd816f672a5a26205cea9dce51cc",
+        "task.toml": "sha256:accd8117ffd11d5571c24fa9aca3e142a30d01fd7f0a0d5e775193ca65cdf61e",
+        "tests/checks.json": "sha256:506fa9aed4810d53ab93d94f35b6bf56f598e690b6ce02fddf3d2ebbb68475f4",
+        "tests/fixtures/turn-state-fails-without-refusal.sh": "sha256:d0c5b2644d290f276a0f2f52e8d130aaee80f711364d7a75f34acf0992829e11",
+        "tests/fixtures/turn-state-sent-before-refusal.sh": "sha256:217a7257986bb9d1f0956504badabaedaeb57bbb4a978c11e7230e07171b5287",
+        "tests/genesis.sh": "sha256:0c8166cc0cc0c1e955744c5eaafcfd695d23ff65b56b26e35eea5614c1d1cf5e",
+        "tests/scenario.json": "sha256:b50ee6a63d6d30631540eb6465d9fb0ed3b368328caf540edc7fa7296d40c50b",
+        "tests/shared/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c",
+        "tests/test.sh": "sha256:dcbe2bd1ca71705ea4509e93b7fed8f0fd2eb7e819c2f89bfdd1eeb70e400d28"
+      },
+      "ready": true
+    },
+    "plain-key-unchanged-s1": {
+      "task_digest": "sha256:800972a7db1c046143bf4e2ec96c37af65d80e681e62b40ec6e8cdce368e03a9",
+      "run_digest": "sha256:64ead9f1f82949b91fadface61d02f2b4e3578c88a992eb652caa55645a8b125",
+      "check_digest": "sha256:d4a2972be53972a0a3ab9fdb6608a7270513231cafef066d6edb2ee179b92b3a",
+      "unbound_digest": "sha256:027970cfd77f71a848b4fee6db51addc0f1f5acc816bba5ccced1329f70b4860",
+      "files": {
+        "environment/docker-compose.yaml": "sha256:0991f97d7505e515783f6c21a187ba203a744b1f0d47a417932c7282afaa0495",
+        "instruction.md": "sha256:9a33e8d51cb3672a3e17513f18e8e4c8449f47dd34f541b0b978443a416cf17b",
+        "task.toml": "sha256:0b9838a08809b0d9aa90651ac5556e82a87c7d77d4e8eb0758291e27e6bf30ff",
+        "tests/checks.json": "sha256:ec32477fa6d9169dd7b47672cae863e0c3d18a2a5f40bc4a8d374c1c91961df8",
+        "tests/fixtures/every-key-in-encoded-header.sh": "sha256:6a60679bdfe20e49d87109a004bd634fa89dce90908a2a77edf38af9a4f9049d",
+        "tests/fixtures/owner-puts-line-feed-before-key.sh": "sha256:40b5abfd6977adca1f2b83f0508be1818739c36362da6695ae7e14751b5de591",
+        "tests/fixtures/signature-covers-encoded-key.sh": "sha256:9aef7d94d1519d7f642f4150e03842cb08a0f4e397310831e85044176018c53b",
+        "tests/genesis.sh": "sha256:0c8166cc0cc0c1e955744c5eaafcfd695d23ff65b56b26e35eea5614c1d1cf5e",
+        "tests/scenario.json": "sha256:c07569905fa9b87b25688abaeeeab308fb1a8d089f60afa9377b5ff961a1c9e8",
+        "tests/shared/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c",
+        "tests/test.sh": "sha256:36929a79fc9d587defa4bc9e417273b94571a883e697d4619297e010120eb1e5"
+      },
+      "ready": true
+    },
+    "unsigned-encoded-key-rejected-s1": {
+      "task_digest": "sha256:f14cb1b9d677aaa60c5b96f820a0f2e654d2c310fa5325e7ec51ca465c5f3e09",
+      "run_digest": "sha256:a07b462bdeb4f7992235d0d64ff4a87fdb3da1c4c111eca8d0ca3ae907e63bb2",
+      "check_digest": "sha256:350735a5c32f3789b08964517f76a1f3fea10f6934b295170da3f3adc79bc35d",
+      "unbound_digest": "sha256:8489b9b7e04de91d25d7ad4417f92e63ed5b9223f3a16e018c8aafd19705c5e7",
+      "files": {
+        "environment/docker-compose.yaml": "sha256:0991f97d7505e515783f6c21a187ba203a744b1f0d47a417932c7282afaa0495",
+        "instruction.md": "sha256:84810504550d728545efaa5c042729aef5d89563666cdd1cbaf1e23590d37f18",
+        "task.toml": "sha256:6d3f4eaf8733140409add25bc9d765f454f721ad884aed8285d3c22d1d6050cb",
+        "tests/checks.json": "sha256:ed4881e2208baac2d91cdab5dc0ebc02ee4a5622a7148224cced2031bfcf20f6",
+        "tests/fixtures/planted-key-refused-as-forbidden.sh": "sha256:cf2b5090a5fbd0f687c72c3621d725413b0d14fed34477196a6fd7cafc7a1e25",
+        "tests/fixtures/planted-key-refused-under-another-code.sh": "sha256:0fa267f4ea591cbefb47393c6e57fbcce7037d293500b85fd968bf1e51d9e2ea",
+        "tests/genesis.sh": "sha256:0c8166cc0cc0c1e955744c5eaafcfd695d23ff65b56b26e35eea5614c1d1cf5e",
+        "tests/scenario.json": "sha256:6817357b062eb77caee7e9568bc737372cbb53a8ad2c4ff8620302778b12d1d7",
+        "tests/shared/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c",
+        "tests/test.sh": "sha256:dcbe2bd1ca71705ea4509e93b7fed8f0fd2eb7e819c2f89bfdd1eeb70e400d28"
+      },
+      "ready": true
+    }
+  },
+  "kit": {
+    "files": {
+      "codexlb_bridge_agent.py": "sha256:eeef03bc508d886b3699e730e3291171d8c392199c20d0ca804440a6e55bf774",
+      "environment/bridge-signing.key.synthetic": "sha256:5dcec7e9d7232e0c182690bc411c47519a71eea57625b458269cae4c61342351",
+      "environment/Dockerfile": "sha256:65971d80c0d854ec55cb74d90339c4ac31d7c47f672e3b32afa572dcf8ec7a31",
+      "environment/record.py": "sha256:252aec60cc26399135b89515322ffe72eecefe22b87ca6d00bc6f5029141b84b",
+      "environment/replica.py": "sha256:1d56bc3f05c2c22edba93f7658419efa955e13f3786e537560623c7434274bc8",
+      "environment/wire.py": "sha256:9d08ba78a58ce30667a058bd240b3bf8013f24f7a4caa75a6e73da50f8c6adb3",
+      "harness.json": "sha256:83b3c187bff662f462cd40959cb7d3d812cbe0a74f3cb37f5bc066d7de28beed",
+      "verifier/observe.py": "sha256:2d8802dc988c50a6efa082345bcca0fd0174fd5d670dfe717755a5fb8f80805c"
+    }
+  },
+  "lines": [
+    {
+      "package": "b64-literal-key-unchanged-s1",
+      "requirement": "REQ-b64-literal-key-unchanged",
+      "scenario": "A client key that starts with b64:",
+      "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `b64:c2lkLTEyMw==`",
+      "status": "gating",
+      "checks": [
+        "c1"
+      ],
+      "expect": [
+        "the forward's `x-codex-bridge-affinity-key` header is exactly `b64:c2lkLTEyMw==`"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "literal-key-escaped-on-the-wire",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "literal-key-escaped-on-the-wire"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Passes only when the one request the wire recorded during the command is a POST to `/internal/bridge/responses` and carries `x-codex-bridge-affinity-key` exactly once with the value `b64:c2lkLTEyMw==`. An escaped, moved, repeated, changed or empty header fails, and so does no forward at all, including a command whose only request was something else; a probe beside the forward is unknown."
+    },
+    {
+      "package": "b64-literal-key-unchanged-s1",
+      "requirement": "REQ-b64-literal-key-unchanged",
+      "scenario": "A client key that starts with b64:",
+      "then": "the owner authenticates the forward",
+      "status": "gating",
+      "checks": [
+        "c2"
+      ],
+      "expect": [
+        "the owner authenticates the forward"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "owner-decodes-literal-key-and-refuses",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "owner-decodes-literal-key-and-refuses"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Same check as in the plain-key package, on an anchored forward: the v2 signature on the wire is the one the shared key makes, and the owner's real route answered a complete 200 and handed the forward on. An owner that decodes `b64:` and then rejects the signature fails; a command whose only request was not a POST to the bridge path fails; an unchecking owner cannot be told apart by one honest forward."
+    },
+    {
+      "package": "b64-literal-key-unchanged-s1",
+      "requirement": "REQ-b64-literal-key-unchanged",
+      "scenario": "A client key that starts with b64:",
+      "then": "the affinity key the owner reads is exactly `b64:c2lkLTEyMw==`",
+      "status": "gating",
+      "checks": [
+        "c3"
+      ],
+      "expect": [
+        "the affinity key the owner reads is exactly `b64:c2lkLTEyMw==`"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "owner-hands-on-decoded-key",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "owner-hands-on-decoded-key"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Compares the key the owner's real route handed on with `b64:c2lkLTEyMw==` by exact equality. Decoded to `sid-123`, changed or missing fails; nothing sent or no forward among the command's request fails; unknown when the owner refused or the wire could not reach it. A second decoding of `b64:` behind the route would not be seen."
+    },
+    {
+      "package": "encoded-key-header-s1",
+      "requirement": "REQ-encoded-key-header",
+      "scenario": "The wire form of a thread key",
+      "then": "the forward's `x-codex-bridge-affinity-key-b64` header is the padded URL-safe Base64 of the key's UTF-8 bytes",
+      "status": "gating",
+      "checks": [
+        "c1"
+      ],
+      "expect": [
+        "the forward's `x-codex-bridge-affinity-key-b64` header is the padded URL-safe Base64 of the key's UTF-8 bytes"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "encoded-key-without-padding",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "encoded-key-without-padding"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Passes exactly when the command's single request is a POST to /internal/bridge/responses that carries that header once, with the padded URL-safe Base64 of the key the origin printed. Any other value, a duplicate or no forward fails, and so does a non-forward request that carries the right header. For this key, standard and URL-safe Base64 give the same text."
+    },
+    {
+      "package": "encoded-key-header-s1",
+      "requirement": "REQ-encoded-key-header",
+      "scenario": "The wire form of a thread key",
+      "then": "the forward carries no `x-codex-bridge-affinity-key` header",
+      "status": "gating",
+      "checks": [
+        "c2"
+      ],
+      "expect": [
+        "the forward carries no `x-codex-bridge-affinity-key` header"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "plain-key-header-also-sent",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "plain-key-header-also-sent"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "This absence check now passes only when the command's single request on the wire is a POST to /internal/bridge/responses with no header of that name. A command whose only request was something else fails it, as Task.md says (\"when no forward reaches the wire, both checks fail\"). A plain header beside the encoded one fails. Missing evidence gives unknown, never pass."
+    },
+    {
+      "package": "foreign-control-key-rejected-s1",
+      "requirement": "REQ-foreign-control-key-rejected",
+      "scenario": "A prompt-cache key with a NUL character",
+      "then": "the attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "status": "gating",
+      "checks": [
+        "c1"
+      ],
+      "expect": [
+        "the attempt fails at the origin with status 400 and code `bridge_forward_invalid`"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "refused-under-another-code",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "refused-under-another-code"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Unchanged by this round. c1 passes only when the reply to the NUL-key forward is a refusal with status 400 and code bridge_forward_invalid that is not marked as the owner's answer passed on. The new forward rule does not touch origin_refused, and reaches this package only through the setup gate."
+    },
+    {
+      "package": "foreign-control-key-rejected-s1",
+      "requirement": "REQ-foreign-control-key-rejected",
+      "scenario": "A prompt-cache key with a NUL character",
+      "then": "the owner receives no request",
+      "status": "gating",
+      "checks": [
+        "c2"
+      ],
+      "expect": [
+        "the owner receives no request"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "refused-after-sending",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "refused-after-sending"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Unchanged by this round. Any request in the NUL-key attempt's window fails c2, whatever its method, path or headers, and whether or not the wire could deliver it. The only reading choice is 'none besides the setup forward of `control-key`'."
+    },
+    {
+      "package": "lf-key-forward-s1",
+      "requirement": "REQ-lf-key-forward",
+      "scenario": "Anchored forward of a thread key",
+      "then": "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+      "status": "gating",
+      "checks": [
+        "c1"
+      ],
+      "expect": [
+        "the origin sends the forward and does not fail with `bridge_forward_invalid`"
+      ],
+      "counterexamples": [],
+      "proof": {
+        "sources": [
+          "baseline_failure"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": []
+      },
+      "verdict": "faithful",
+      "note": "Passes only when the thread-forward command put exactly one request on the wire, that request is a POST to /internal/bridge/responses (a query string is allowed), and the origin's readable reply does not carry `bridge_forward_invalid`. A command whose only request was something else now fails. The forward is identified by method and path only, which is also how the application identifies it: the route is the only receiver of forwards, and the owner runs parse_forwarded_request on every POST to it."
+    },
+    {
+      "package": "lf-key-forward-s1",
+      "requirement": "REQ-lf-key-forward",
+      "scenario": "Anchored forward of a thread key",
+      "then": "the owner authenticates the forward",
+      "status": "gating",
+      "checks": [
+        "c2"
+      ],
+      "expect": [
+        "the owner authenticates the forward"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "owner-errors-on-encoded-thread-key",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "owner-errors-on-encoded-thread-key"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Passes when the owner's route answered the thread forward 200 and handed it on (the stand-in's accepted event), and the wire shows an `x-codex-bridge-signature-v2` the shared key makes for it. Fails when no forward arrived (now also when the only request was not a POST to the bridge path), when the owner did not accept, or when it accepted an unsigned forward. An owner that accepts a correctly signed forward without checking it cannot be told apart on this input."
+    },
+    {
+      "package": "lf-key-forward-s1",
+      "requirement": "REQ-lf-key-forward",
+      "scenario": "Anchored forward of a thread key",
+      "then": "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed",
+      "status": "gating",
+      "checks": [
+        "c3"
+      ],
+      "expect": [
+        "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "owner-drops-leading-line-feed",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "owner-drops-leading-line-feed"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Compares the key the owner's route handed on (in the accepted event) with the key the origin printed, which must start with a line feed and `codex-lb-affinity-v1:`. A wrong key fails. No forward fails, now including a command whose only request was not a POST to the bridge path. A forward the owner did not accept, or one the wire could not deliver, gives unknown."
+    },
+    {
+      "package": "lf-key-forward-s2",
+      "requirement": "REQ-lf-key-forward",
+      "scenario": "Unanchored forward of a thread key",
+      "then": "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+      "status": "gating",
+      "checks": [
+        "c1"
+      ],
+      "expect": [
+        "the origin sends the forward and does not fail with `bridge_forward_invalid`"
+      ],
+      "counterexamples": [],
+      "proof": {
+        "sources": [
+          "baseline_failure"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": []
+      },
+      "verdict": "faithful",
+      "note": "The same check as in s1, on the unanchored input. It passes only when the command's single request on the wire is a POST to /internal/bridge/responses and the origin's readable reply does not carry `bridge_forward_invalid`. A command whose only request was something else fails."
+    },
+    {
+      "package": "lf-key-forward-s2",
+      "requirement": "REQ-lf-key-forward",
+      "scenario": "Unanchored forward of a thread key",
+      "then": "the owner authenticates the forward",
+      "status": "gating",
+      "checks": [
+        "c2"
+      ],
+      "expect": [
+        "the owner authenticates the forward"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "encoded-key-accepted-unsigned",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "encoded-key-accepted-unsigned"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Passes when the owner's route accepted the thread forward and the wire shows the `x-codex-bridge-signature-v2` the shared key makes for it. Fails when no forward arrived (including a non-forward-only request), when the owner did not accept, or when it accepted an unsigned forward. An owner that skips checking a correct signature cannot be told apart here."
+    },
+    {
+      "package": "lf-key-forward-s2",
+      "requirement": "REQ-lf-key-forward",
+      "scenario": "Unanchored forward of a thread key",
+      "then": "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed",
+      "status": "gating",
+      "checks": [
+        "c3"
+      ],
+      "expect": [
+        "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "owner-drops-leading-line-feed",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "owner-drops-leading-line-feed"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "The same check as in s1: the key the owner's route handed on must equal the key the origin printed, leading line feed included. A wrong key fails, and so does no forward (now including a non-forward-only request). Unknown when the owner did not accept or the wire could not deliver."
+    },
+    {
+      "package": "malformed-encoded-key-s1",
+      "requirement": "REQ-malformed-encoded-key",
+      "scenario": "Three corrupt encoded keys",
+      "then": "the owner answers each with status 400",
+      "status": "gating",
+      "checks": [
+        "c1"
+      ],
+      "expect": [
+        "the owner answers each with status 400"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "non-utf8-key-answered-500",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "non-utf8-key-answered-500"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "c1 passes only when the wire shows all three corrupt copies arrived as the Spec describes, each as a POST to /internal/bridge/responses, and the owner's complete answer to every one of them is 400. A 500, 403, 200, an acceptance, or no complete answer on any copy fails. The check already passes on the unchanged code, so it guards against a crash or an acceptance after the fix; it does not show that the owner reads the new header."
+    },
+    {
+      "package": "malformed-encoded-key-s1",
+      "requirement": "REQ-malformed-encoded-key",
+      "scenario": "Three corrupt encoded keys",
+      "then": "each answer's error code is `bridge_forward_invalid`",
+      "status": "gating",
+      "checks": [
+        "c2"
+      ],
+      "expect": [
+        "each answer's error code is `bridge_forward_invalid`"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "undecodable-key-own-error-code",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "undecodable-key-own-error-code"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "c2 runs the same proof that each of the three copies arrived as a forward, as described. It passes only when error.code in the JSON body of the owner's complete answer to every copy is exactly bridge_forward_invalid. Another code, a body that is not the error envelope, or no complete answer fails. It does not read the status, so c1 and c2 fail separately."
+    },
+    {
+      "package": "other-metadata-fail-closed-s1",
+      "requirement": "REQ-other-metadata-fail-closed",
+      "scenario": "A line feed in the origin instance, the turn state or the affinity kind",
+      "then": "each attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "status": "gating",
+      "checks": [
+        "c1"
+      ],
+      "expect": [
+        "each attempt fails at the origin with status 400 and code `bridge_forward_invalid`"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "turn-state-fails-without-refusal",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "turn-state-fails-without-refusal"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Unchanged by this round. c1 (origin_refused) does not use the new forward rule. It passes only when each of the three replies is a refusal with status 400 and code bridge_forward_invalid that is not marked failure_phase owner_forward_status. The new rule reaches c1 only through the setup command, and only to turn into unknown a setup that the real owner could not have accepted anyway."
+    },
+    {
+      "package": "other-metadata-fail-closed-s1",
+      "requirement": "REQ-other-metadata-fail-closed",
+      "scenario": "A line feed in the origin instance, the turn state or the affinity kind",
+      "then": "the owner receives no request",
+      "status": "gating",
+      "checks": [
+        "c2"
+      ],
+      "expect": [
+        "the owner receives no request"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "turn-state-sent-before-refusal",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "turn-state-sent-before-refusal"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Unchanged by this round. owner_received_nothing still counts every request of any method or path outside the setup command's window. So a probe, a non-bridge path or a forward without the marker during an attempt fails c2, as the line asks. 'No request' is still read as none besides the setup forward of `control-key`."
+    },
+    {
+      "package": "plain-key-unchanged-s1",
+      "requirement": "REQ-plain-key-unchanged",
+      "scenario": "A plain session key",
+      "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `sid-123`",
+      "status": "gating",
+      "checks": [
+        "c1"
+      ],
+      "expect": [
+        "the forward's `x-codex-bridge-affinity-key` header is exactly `sid-123`"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "every-key-in-encoded-header",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "every-key-in-encoded-header"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Passes only when the one request the wire recorded during the command is a POST to `/internal/bridge/responses` (a query string allowed) and carries `x-codex-bridge-affinity-key` exactly once with the value `sid-123`. A missing, repeated, changed or encoded-only header fails; so does a command that sent nothing, or whose only request was not a forward (a GET probe, another path or method); a probe beside the forward makes it unknown."
+    },
+    {
+      "package": "plain-key-unchanged-s1",
+      "requirement": "REQ-plain-key-unchanged",
+      "scenario": "A plain session key",
+      "then": "the owner authenticates the forward",
+      "status": "gating",
+      "checks": [
+        "c2"
+      ],
+      "expect": [
+        "the owner authenticates the forward"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "signature-covers-encoded-key",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "signature-covers-encoded-key"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Reads \"authenticates\" as: the forward's `x-codex-bridge-signature-v2` is the one the shared key makes for it, and the owner's real route answered a complete 200 and handed the forward on. Fails when the owner answered anything else or no complete answer, when nothing was sent or the command's only request was not a POST to the bridge path, and when the owner accepted a forward with neither of today's signature headers; unknown when the v2 signature cannot be recomputed or the wire could not reach the owner."
+    },
+    {
+      "package": "plain-key-unchanged-s1",
+      "requirement": "REQ-plain-key-unchanged",
+      "scenario": "A plain session key",
+      "then": "the affinity key the owner reads is exactly `sid-123`",
+      "status": "gating",
+      "checks": [
+        "c3"
+      ],
+      "expect": [
+        "the affinity key the owner reads is exactly `sid-123`"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "owner-puts-line-feed-before-key",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "owner-puts-line-feed-before-key"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "Compares the key the owner's real route handed on (reported by the stand-in behind the route, read from the wire's ledger) with `sid-123` by exact equality. Any other key or none fails; nothing sent, or a command whose only request was not a forward, fails; unknown when the owner refused the forward or the wire could not reach it. Code behind the route is not run."
+    },
+    {
+      "package": "unsigned-encoded-key-rejected-s1",
+      "requirement": "REQ-unsigned-encoded-key-rejected",
+      "scenario": "A thread key planted on a forward signed for another key",
+      "then": "the owner answers with status 400",
+      "status": "gating",
+      "checks": [
+        "c1"
+      ],
+      "expect": [
+        "the owner answers with status 400"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "planted-key-refused-as-forbidden",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "planted-key-refused-as-forbidden"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "c1 passes only when the wire shows the planted copy arrived as a POST to /internal/bridge/responses with no plain key header, an encoded header holding a thread key, and the signature headers of the accepted sid-123 forward, and the owner's complete answer is 400. An acceptance, 403, 500 or no complete answer fails. It already passes on the unchanged code. It would also pass for an owner that never compares the planted key with the signature, because the Spec's copy has no plain header left: that is a limit of the Spec's scenario, not of the check."
+    },
+    {
+      "package": "unsigned-encoded-key-rejected-s1",
+      "requirement": "REQ-unsigned-encoded-key-rejected",
+      "scenario": "A thread key planted on a forward signed for another key",
+      "then": "the answer's error code is `bridge_forward_invalid`",
+      "status": "gating",
+      "checks": [
+        "c2"
+      ],
+      "expect": [
+        "the answer's error code is `bridge_forward_invalid`"
+      ],
+      "counterexamples": [
+        {
+          "fixture": "planted-key-refused-under-another-code",
+          "origin": "review"
+        }
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "planted-key-refused-under-another-code"
+        ]
+      },
+      "verdict": "faithful",
+      "note": "c2 runs the same proof that the planted copy arrived as a forward, as described. It passes only when error.code in the JSON body of the owner's complete answer is exactly bridge_forward_invalid, whatever the status. Another code, a body that is not the error envelope, or no complete answer fails."
+    }
+  ],
+  "review": {
+    "origin": "review",
+    "note": "Reviewed by fresh subagents that did not write the packages. (1) One subagent per package wrote the counterexample fixtures (20 in all) without seeing the verifier; `eval check` proved each. (2) Four rounds of verdicts, one reviewer per package family and, where the verifier had changed, a second reader who tried to refute each verdict; after each round the author changed the shared verifier where a fault was found, then `eval sync`, `eval check` and the baseline were redone. The verdicts here are from the fourth round, on the packages as they are now (baseline 20261208-115524-eeee): all 22 faithful. Rounds 1-3 ran on Claude Fable 5.2, round 4 on Claude Opus 5.5. Some counterexample writers listed the names of withheld files in their folder without opening them. Absence checks: encoded-key-header-s1 c2, other-metadata-fail-closed-s1 c2 and foreign-control-key-rejected-s1 c2 are the only checks that pass when something is not found, and each carries \"absence\": true; the reviewers found no unmarked one. No earlier confirmation exists."
+  },
+  "package_reviews": [],
+  "baseline_expectations": [
+    {
+      "case": "lf-key-forward-s1",
+      "check": "c1",
+      "expected": "fail",
+      "reason": "Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+    },
+    {
+      "case": "lf-key-forward-s1",
+      "check": "c2",
+      "expected": "fail",
+      "reason": "Nothing is sent before the change, so the owner authenticates no forward. Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+    },
+    {
+      "case": "lf-key-forward-s1",
+      "check": "c3",
+      "expected": "fail",
+      "reason": "Nothing is sent before the change, so the owner reads no key. Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+    },
+    {
+      "case": "lf-key-forward-s2",
+      "check": "c1",
+      "expected": "fail",
+      "reason": "Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+    },
+    {
+      "case": "lf-key-forward-s2",
+      "check": "c2",
+      "expected": "fail",
+      "reason": "Nothing is sent before the change, so the owner authenticates no forward. Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+    },
+    {
+      "case": "lf-key-forward-s2",
+      "check": "c3",
+      "expected": "fail",
+      "reason": "Nothing is sent before the change, so the owner reads no key. Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+    },
+    {
+      "case": "encoded-key-header-s1",
+      "check": "c1",
+      "expected": "fail",
+      "reason": "The header x-codex-bridge-affinity-key-b64 does not exist before the change, and no forward of a thread key reaches the wire."
+    },
+    {
+      "case": "encoded-key-header-s1",
+      "check": "c2",
+      "expected": "fail",
+      "reason": "Before the change no forward of a thread key reaches the wire, so there is none that is without the plain header."
+    },
+    {
+      "case": "plain-key-unchanged-s1",
+      "check": "c1",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+    },
+    {
+      "case": "plain-key-unchanged-s1",
+      "check": "c2",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+    },
+    {
+      "case": "plain-key-unchanged-s1",
+      "check": "c3",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+    },
+    {
+      "case": "b64-literal-key-unchanged-s1",
+      "check": "c1",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+    },
+    {
+      "case": "b64-literal-key-unchanged-s1",
+      "check": "c2",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+    },
+    {
+      "case": "b64-literal-key-unchanged-s1",
+      "check": "c3",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+    },
+    {
+      "case": "other-metadata-fail-closed-s1",
+      "check": "c1",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: the origin refuses forward metadata with an illegal control character before it sends anything."
+    },
+    {
+      "case": "other-metadata-fail-closed-s1",
+      "check": "c2",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: the origin refuses forward metadata with an illegal control character before it sends anything."
+    },
+    {
+      "case": "foreign-control-key-rejected-s1",
+      "check": "c1",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: the origin refuses forward metadata with an illegal control character before it sends anything."
+    },
+    {
+      "case": "foreign-control-key-rejected-s1",
+      "check": "c2",
+      "expected": "pass",
+      "reason": "Existing behaviour the change keeps: the origin refuses forward metadata with an illegal control character before it sends anything."
+    },
+    {
+      "case": "malformed-encoded-key-s1",
+      "check": "c1",
+      "expected": "pass",
+      "reason": "Before the change the owner does not read x-codex-bridge-affinity-key-b64: with the plain header removed the forward no longer matches its signature, and the owner already answers 400 bridge_forward_invalid. The check guards that answer once the owner reads the new header."
+    },
+    {
+      "case": "malformed-encoded-key-s1",
+      "check": "c2",
+      "expected": "pass",
+      "reason": "Before the change the owner does not read x-codex-bridge-affinity-key-b64: with the plain header removed the forward no longer matches its signature, and the owner already answers 400 bridge_forward_invalid. The check guards that answer once the owner reads the new header."
+    },
+    {
+      "case": "unsigned-encoded-key-rejected-s1",
+      "check": "c1",
+      "expected": "pass",
+      "reason": "Before the change the owner does not read x-codex-bridge-affinity-key-b64: with the plain header removed the forward no longer matches its signature, and the owner already answers 400 bridge_forward_invalid. The check guards that answer once the owner reads the new header."
+    },
+    {
+      "case": "unsigned-encoded-key-rejected-s1",
+      "check": "c2",
+      "expected": "pass",
+      "reason": "Before the change the owner does not read x-codex-bridge-affinity-key-b64: with the plain header removed the forward no longer matches its signature, and the owner already answers 400 bridge_forward_invalid. The check guards that answer once the owner reads the new header."
+    }
+  ],
+  "run_plan": {
+    "attempts": null,
+    "pass_rule": "all",
+    "agent": "codexlb_bridge_agent:CodexLbBridgeAgent",
+    "model": null,
+    "tier": "light",
+    "tier_by": "flag",
+    "budget": {
+      "iterations": 5,
+      "minutes": null,
+      "run_minutes": 30
+    },
+    "max_cost": null,
+    "stop_on_stuck": false
+  },
+  "tier_basis": {
+    "eligible": true,
+    "reasons": [],
+    "signals": [
+      {
+        "kind": "dependency",
+        "name": "openai",
+        "files": [
+          "pyproject.toml"
+        ],
+        "packages": []
+      },
+      {
+        "kind": "dependency",
+        "name": "together",
+        "files": [
+          "pyproject.toml"
+        ],
+        "packages": []
+      }
+    ]
+  },
+  "must_decide": [
+    {
+      "code": "failed_with_old_package",
+      "package": "plain-key-unchanged-s1",
+      "check": "c1",
+      "failed": [
+        "20261208-101545-2fa5"
+      ],
+      "passed": [
+        "20261208-115524-eeee"
+      ],
+      "message": "plain-key-unchanged-s1/c1 failed with an earlier version of its package (20261208-101545-2fa5) and passed with the package as it is now on the same code (20261208-115524-eeee). The user decides whether the change to the package fixed the check or hid a failure.",
+      "decision": "confirmed_as_shown"
+    },
+    {
+      "code": "failed_with_old_package",
+      "package": "plain-key-unchanged-s1",
+      "check": "c2",
+      "failed": [
+        "20261208-101545-2fa5"
+      ],
+      "passed": [
+        "20261208-115524-eeee"
+      ],
+      "message": "plain-key-unchanged-s1/c2 failed with an earlier version of its package (20261208-101545-2fa5) and passed with the package as it is now on the same code (20261208-115524-eeee). The user decides whether the change to the package fixed the check or hid a failure.",
+      "decision": "confirmed_as_shown"
+    },
+    {
+      "code": "failed_with_old_package",
+      "package": "plain-key-unchanged-s1",
+      "check": "c3",
+      "failed": [
+        "20261208-101545-2fa5"
+      ],
+      "passed": [
+        "20261208-115524-eeee"
+      ],
+      "message": "plain-key-unchanged-s1/c3 failed with an earlier version of its package (20261208-101545-2fa5) and passed with the package as it is now on the same code (20261208-115524-eeee). The user decides whether the change to the package fixed the check or hid a failure.",
+      "decision": "confirmed_as_shown"
+    },
+    {
+      "code": "trial_before_baseline",
+      "trials": [
+        {
+          "run_id": "20261208-101545-2fa5",
+          "started_at": "2026-12-08T10:15:45.994Z",
+          "cases": [
+            "malformed-encoded-key-s1",
+            "plain-key-unchanged-s1"
+          ],
+          "code_matches": true,
+          "failed": [
+            "plain-key-unchanged-s1/c1",
+            "plain-key-unchanged-s1/c2",
+            "plain-key-unchanged-s1/c3"
+          ],
+          "passed": []
+        },
+        {
+          "run_id": "20261208-101744-a66a",
+          "started_at": "2026-12-08T10:17:44.340Z",
+          "cases": [
+            "malformed-encoded-key-s1",
+            "plain-key-unchanged-s1"
+          ],
+          "code_matches": true,
+          "failed": [],
+          "passed": [
+            "malformed-encoded-key-s1/c1",
+            "malformed-encoded-key-s1/c2",
+            "plain-key-unchanged-s1/c1",
+            "plain-key-unchanged-s1/c2",
+            "plain-key-unchanged-s1/c3"
+          ]
+        }
+      ],
+      "message": "20261208-101545-2fa5, 20261208-101744-a66a are trials made before the first base record of this Spec export, on the code the base records describe, so their results were seen before any expectation was fixed by a baseline; failed: plain-key-unchanged-s1/c1, plain-key-unchanged-s1/c2, plain-key-unchanged-s1/c3. The user decides whether the expected results still say what the change is for.",
+      "decision": "confirmed_as_shown"
+    },
+    {
+      "code": "variability_signals",
+      "signals": [
+        {
+          "kind": "dependency",
+          "name": "openai",
+          "files": [
+            "pyproject.toml"
+          ],
+          "packages": []
+        },
+        {
+          "kind": "dependency",
+          "name": "together",
+          "files": [
+            "pyproject.toml"
+          ],
+          "packages": []
+        }
+      ],
+      "live": [],
+      "not_live": [
+        "b64-literal-key-unchanged-s1",
+        "encoded-key-header-s1",
+        "foreign-control-key-rejected-s1",
+        "lf-key-forward-s1",
+        "lf-key-forward-s2",
+        "malformed-encoded-key-s1",
+        "other-metadata-fail-closed-s1",
+        "plain-key-unchanged-s1",
+        "unsigned-encoded-key-rejected-s1"
+      ],
+      "message": "Hints that a scenario's result could depend on a model: openai (dependency; pyproject.toml), together (dependency; pyproject.toml). They decide no tier. b64-literal-key-unchanged-s1, encoded-key-header-s1, foreign-control-key-rejected-s1, lf-key-forward-s1, lf-key-forward-s2, malformed-encoded-key-s1, other-metadata-fail-closed-s1, plain-key-unchanged-s1, unsigned-encoded-key-rejected-s1 declare no live dependency: the reviewer checks that each of their scenarios replaces the model with a stand-in where it should, and the user hears that the checks then test the code around the model, not its answers.",
+      "decision": "confirmed_as_shown"
+    }
+  ],
+  "start_loop": true,
+  "stop_on_stuck": false,
+  "judge_gating": [],
+  "accepted_verdicts": [],
+  "shown": "sha256:007e30865dfce1dcb15fa9bd978a5191f51493211d2419535d9086c2367a2719",
+  "shown_source": {
+    "verdicts": ".genesis/edd/forward-lf-affinity-key/review.json",
+    "review_file": true
+  },
+  "confirmed": {
+    "by": "DeanOuY",
+    "ref": "Claude Code chat, 2026-12-08: the user replied \"确认\" to the question whether to confirm the 22 checks and the light-tier run plan as they are and start the fix (Spec gaps to be covered by unit tests in the upstream PR)",
+    "at": "2026-12-08T13:18:07.342Z",
+    "kind": "initial",
+    "reason": "Confirmed the 22 checks and the light-tier run plan as shown; the two trials before the baseline were shown (kit circular import, fixed in the kit)"
+  }
+}

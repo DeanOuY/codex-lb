@@ -1,0 +1,16 @@
+schema_version = "1.4"
+
+[task]
+name = "genesis-edd/forward-lf-affinity-key--malformed-encoded-key-s1"
+description = "REQ-malformed-encoded-key A corrupt encoded key is answered with 400: Three corrupt encoded keys"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0

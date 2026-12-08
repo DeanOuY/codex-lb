@@ -1,0 +1,57 @@
+# Two replicas of the proxy run in `main`: the adapter starts the owner, then
+# each command of the origin. Between them sits `wire`, a relay that records
+# what the origin sent and what the owner answered. The network is internal:
+# nothing here reaches outside the package.
+services:
+  main:
+    build:
+      context: ${GENESIS_EDD_REPO}
+      dockerfile: .genesis/edd/harness/environment/Dockerfile
+    command: ["sleep", "infinity"]
+    environment:
+      PYTHONPATH: /app
+      CODEX_LB_DATA_DIR: /tmp/codex-lb-origin
+      CODEX_LB_ENCRYPTION_KEY_FILE: /opt/eval/bridge-signing.key
+      EVAL_OWNER_ENDPOINT: http://wire:8080
+    configs:
+      - source: record
+        target: /opt/record.py
+      - source: replica
+        target: /opt/replica.py
+      - source: signing_key
+        target: /opt/eval/bridge-signing.key
+    volumes:
+      - wire-ledger:/wire:ro
+    depends_on:
+      wire:
+        condition: service_healthy
+  wire:
+    image: python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+    configs:
+      - source: wire
+        target: /opt/wire.py
+    command: ["python", "/opt/wire.py"]
+    environment:
+      WIRE_UPSTREAM: main:8100
+    volumes:
+      - wire-ledger:/evidence
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+configs:
+  record:
+    file: ${GENESIS_EDD_HARNESS}/environment/record.py
+  replica:
+    file: ${GENESIS_EDD_HARNESS}/environment/replica.py
+  wire:
+    file: ${GENESIS_EDD_HARNESS}/environment/wire.py
+  signing_key:
+    file: ${GENESIS_EDD_HARNESS}/environment/bridge-signing.key.synthetic
+volumes:
+  wire-ledger:
+networks:
+  default:
+    internal: true

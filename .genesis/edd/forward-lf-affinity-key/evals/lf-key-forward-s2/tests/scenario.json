@@ -1,0 +1,39 @@
+{
+  "commands": [
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "control-key",
+        "unanchored": true
+      }
+    },
+    {
+      "run": "forward",
+      "input": {
+        "thread_id": "eval-thread-0001",
+        "unanchored": true
+      }
+    }
+  ],
+  "setup": [
+    0
+  ],
+  "checks": {
+    "c1": {
+      "kind": "origin_sent",
+      "command": 1
+    },
+    "c2": {
+      "kind": "owner_authenticated",
+      "command": 1
+    },
+    "c3": {
+      "kind": "owner_read_key",
+      "command": 1,
+      "expect": {
+        "origin_key": true
+      }
+    }
+  }
+}

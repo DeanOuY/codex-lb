@@ -1,0 +1,134 @@
+[
+  {
+    "case": "lf-key-forward-s1",
+    "check": "c1",
+    "expected": "fail",
+    "reason": "Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+  },
+  {
+    "case": "lf-key-forward-s1",
+    "check": "c2",
+    "expected": "fail",
+    "reason": "Nothing is sent before the change, so the owner authenticates no forward. Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+  },
+  {
+    "case": "lf-key-forward-s1",
+    "check": "c3",
+    "expected": "fail",
+    "reason": "Nothing is sent before the change, so the owner reads no key. Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+  },
+  {
+    "case": "lf-key-forward-s2",
+    "check": "c1",
+    "expected": "fail",
+    "reason": "Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+  },
+  {
+    "case": "lf-key-forward-s2",
+    "check": "c2",
+    "expected": "fail",
+    "reason": "Nothing is sent before the change, so the owner authenticates no forward. Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+  },
+  {
+    "case": "lf-key-forward-s2",
+    "check": "c3",
+    "expected": "fail",
+    "reason": "Nothing is sent before the change, so the owner reads no key. Before the change the origin refuses a key that starts with a line feed with bridge_forward_invalid and sends nothing (http_bridge_forwarding.py, _validate_bridge_forward_context_headers)."
+  },
+  {
+    "case": "encoded-key-header-s1",
+    "check": "c1",
+    "expected": "fail",
+    "reason": "The header x-codex-bridge-affinity-key-b64 does not exist before the change, and no forward of a thread key reaches the wire."
+  },
+  {
+    "case": "encoded-key-header-s1",
+    "check": "c2",
+    "expected": "fail",
+    "reason": "Before the change no forward of a thread key reaches the wire, so there is none that is without the plain header."
+  },
+  {
+    "case": "plain-key-unchanged-s1",
+    "check": "c1",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+  },
+  {
+    "case": "plain-key-unchanged-s1",
+    "check": "c2",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+  },
+  {
+    "case": "plain-key-unchanged-s1",
+    "check": "c3",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+  },
+  {
+    "case": "b64-literal-key-unchanged-s1",
+    "check": "c1",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+  },
+  {
+    "case": "b64-literal-key-unchanged-s1",
+    "check": "c2",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+  },
+  {
+    "case": "b64-literal-key-unchanged-s1",
+    "check": "c3",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: a key without control characters is forwarded in x-codex-bridge-affinity-key as it is, and the owner accepts it."
+  },
+  {
+    "case": "other-metadata-fail-closed-s1",
+    "check": "c1",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: the origin refuses forward metadata with an illegal control character before it sends anything."
+  },
+  {
+    "case": "other-metadata-fail-closed-s1",
+    "check": "c2",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: the origin refuses forward metadata with an illegal control character before it sends anything."
+  },
+  {
+    "case": "foreign-control-key-rejected-s1",
+    "check": "c1",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: the origin refuses forward metadata with an illegal control character before it sends anything."
+  },
+  {
+    "case": "foreign-control-key-rejected-s1",
+    "check": "c2",
+    "expected": "pass",
+    "reason": "Existing behaviour the change keeps: the origin refuses forward metadata with an illegal control character before it sends anything."
+  },
+  {
+    "case": "malformed-encoded-key-s1",
+    "check": "c1",
+    "expected": "pass",
+    "reason": "Before the change the owner does not read x-codex-bridge-affinity-key-b64: with the plain header removed the forward no longer matches its signature, and the owner already answers 400 bridge_forward_invalid. The check guards that answer once the owner reads the new header."
+  },
+  {
+    "case": "malformed-encoded-key-s1",
+    "check": "c2",
+    "expected": "pass",
+    "reason": "Before the change the owner does not read x-codex-bridge-affinity-key-b64: with the plain header removed the forward no longer matches its signature, and the owner already answers 400 bridge_forward_invalid. The check guards that answer once the owner reads the new header."
+  },
+  {
+    "case": "unsigned-encoded-key-rejected-s1",
+    "check": "c1",
+    "expected": "pass",
+    "reason": "Before the change the owner does not read x-codex-bridge-affinity-key-b64: with the plain header removed the forward no longer matches its signature, and the owner already answers 400 bridge_forward_invalid. The check guards that answer once the owner reads the new header."
+  },
+  {
+    "case": "unsigned-encoded-key-rejected-s1",
+    "check": "c2",
+    "expected": "pass",
+    "reason": "Before the change the owner does not read x-codex-bridge-affinity-key-b64: with the plain header removed the forward no longer matches its signature, and the owner already answers 400 bridge_forward_invalid. The check guards that answer once the owner reads the new header."
+  }
+]

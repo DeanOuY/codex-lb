@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.1",
+  "status": "confirmed",
+  "spec_ref": {
+    "id": "forward-lf-affinity-key",
+    "sha256": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1",
+    "scenario_sha256": "sha256:d3748afe4eb8ca7bd0c45857e5ebd4d6357992cca83b44a23e6902ddf43688b6"
+  },
+  "scenario": {
+    "requirement": "REQ-lf-key-forward",
+    "name": "Unanchored forward of a thread key",
+    "manual": []
+  },
+  "dependencies": [
+    {
+      "name": "the network between two replicas",
+      "mode": "simulated",
+      "stand_in": "the service `wire`, an HTTP/1.1 relay that passes each request on unchanged and records it with the owner's answer"
+    },
+    {
+      "name": "what the owner's bridge route calls in production: the client API-key lookup, the durable-bridge anchor lookup, account selection and the upstream Responses call",
+      "mode": "simulated",
+      "stand_in": "code in the kit's replica.py that accepts every forward the route hands on and answers with a two-event stream naming the affinity kind and key it was handed"
+    },
+    {
+      "name": "the bridge signing key both replicas share",
+      "mode": "frozen",
+      "stand_in": "a fixed synthetic key file from the kit, mounted into `main`"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "intent": "REQ-lf-key-forward",
+      "then": "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+      "expect": "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+      "role": "gating"
+    },
+    {
+      "id": "c2",
+      "intent": "REQ-lf-key-forward",
+      "then": "the owner authenticates the forward",
+      "expect": "the owner authenticates the forward",
+      "role": "gating"
+    },
+    {
+      "id": "c3",
+      "intent": "REQ-lf-key-forward",
+      "then": "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed",
+      "expect": "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed",
+      "role": "gating"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "encoded-key-accepted-unsigned",
+      "origin": "review",
+      "note": "The origin sends the thread-key forward with no signature at all, and the owner accepts it all the same and hands on the exact key, so the forward was never authenticated.",
+      "then": "the owner authenticates the forward",
+      "expect": {
+        "c1": "pass",
+        "c2": "fail",
+        "c3": "pass"
+      }
+    },
+    {
+      "name": "owner-drops-leading-line-feed",
+      "origin": "review",
+      "note": "The origin sends the signed thread-key forward and the owner checks its signature and accepts it, but the key the owner hands on has lost its leading line feed.",
+      "then": "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed",
+      "expect": {
+        "c1": "pass",
+        "c2": "pass",
+        "c3": "fail"
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "commands": [
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "sid-123",
+        "unanchored": true
+      }
+    },
+    {
+      "run": "tamper",
+      "input": {
+        "sign": {
+          "affinity_kind": "session_header",
+          "affinity_key": "sid-123",
+          "unanchored": true
+        },
+        "remove": [
+          "x-codex-bridge-affinity-key"
+        ],
+        "set_encoded_thread_key": {
+          "header": "x-codex-bridge-affinity-key-b64",
+          "thread_id": "eval-thread-0001"
+        }
+      },
+      "on_wire": {
+        "absent": [
+          "x-codex-bridge-affinity-key"
+        ],
+        "same_signature_as": 0,
+        "thread_key_in": "x-codex-bridge-affinity-key-b64"
+      }
+    }
+  ],
+  "setup": [
+    0
+  ],
+  "checks": {
+    "c1": {
+      "kind": "owner_answered_status",
+      "commands": [
+        1
+      ],
+      "status": 400
+    },
+    "c2": {
+      "kind": "owner_answered_code",
+      "commands": [
+        1
+      ],
+      "code": "bridge_forward_invalid"
+    }
+  }
+}

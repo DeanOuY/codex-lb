@@ -1,0 +1,1121 @@
+{
+  "schema_version": "1.3",
+  "change": "forward-lf-affinity-key",
+  "run_id": "20261208-134350-8c89",
+  "loop_started_at": "2026-12-08T13:18:19.831Z",
+  "spec": {
+    "id": "forward-lf-affinity-key",
+    "sha256": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1"
+  },
+  "baseline": "20261208-115524-eeee",
+  "baseline_unavailable_reason": null,
+  "commit": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+  "uncommitted_files": [
+    ".dockerignore",
+    "app/modules/proxy/http_bridge_forwarding.py",
+    "tests/unit/test_http_bridge_forwarding.py",
+    "tests/unit/test_proxy_http_bridge.py"
+  ],
+  "code_digest": "sha256:7577d3a09971d8a15c913be4b4a6f051f126a829dc0e865def435837d6656d77",
+  "code_digest_of": "content",
+  "checks": [
+    {
+      "case": "b64-literal-key-unchanged-s1",
+      "check": "c1",
+      "intent": "REQ-b64-literal-key-unchanged",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "b64-literal-key-unchanged-s1",
+      "check": "c2",
+      "intent": "REQ-b64-literal-key-unchanged",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "b64-literal-key-unchanged-s1",
+      "check": "c3",
+      "intent": "REQ-b64-literal-key-unchanged",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "encoded-key-header-s1",
+      "check": "c1",
+      "intent": "REQ-encoded-key-header",
+      "role": "gating",
+      "before": "fail",
+      "after": "pass",
+      "before_counts": {
+        "pass": 0,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "encoded-key-header-s1",
+      "check": "c2",
+      "intent": "REQ-encoded-key-header",
+      "role": "gating",
+      "before": "fail",
+      "after": "pass",
+      "before_counts": {
+        "pass": 0,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "foreign-control-key-rejected-s1",
+      "check": "c1",
+      "intent": "REQ-foreign-control-key-rejected",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "foreign-control-key-rejected-s1",
+      "check": "c2",
+      "intent": "REQ-foreign-control-key-rejected",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "lf-key-forward-s1",
+      "check": "c1",
+      "intent": "REQ-lf-key-forward",
+      "role": "gating",
+      "before": "fail",
+      "after": "pass",
+      "before_counts": {
+        "pass": 0,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "lf-key-forward-s1",
+      "check": "c2",
+      "intent": "REQ-lf-key-forward",
+      "role": "gating",
+      "before": "fail",
+      "after": "pass",
+      "before_counts": {
+        "pass": 0,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "lf-key-forward-s1",
+      "check": "c3",
+      "intent": "REQ-lf-key-forward",
+      "role": "gating",
+      "before": "fail",
+      "after": "pass",
+      "before_counts": {
+        "pass": 0,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "lf-key-forward-s2",
+      "check": "c1",
+      "intent": "REQ-lf-key-forward",
+      "role": "gating",
+      "before": "fail",
+      "after": "pass",
+      "before_counts": {
+        "pass": 0,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "lf-key-forward-s2",
+      "check": "c2",
+      "intent": "REQ-lf-key-forward",
+      "role": "gating",
+      "before": "fail",
+      "after": "pass",
+      "before_counts": {
+        "pass": 0,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "lf-key-forward-s2",
+      "check": "c3",
+      "intent": "REQ-lf-key-forward",
+      "role": "gating",
+      "before": "fail",
+      "after": "pass",
+      "before_counts": {
+        "pass": 0,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "malformed-encoded-key-s1",
+      "check": "c1",
+      "intent": "REQ-malformed-encoded-key",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "malformed-encoded-key-s1",
+      "check": "c2",
+      "intent": "REQ-malformed-encoded-key",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "other-metadata-fail-closed-s1",
+      "check": "c1",
+      "intent": "REQ-other-metadata-fail-closed",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "other-metadata-fail-closed-s1",
+      "check": "c2",
+      "intent": "REQ-other-metadata-fail-closed",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "plain-key-unchanged-s1",
+      "check": "c1",
+      "intent": "REQ-plain-key-unchanged",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "plain-key-unchanged-s1",
+      "check": "c2",
+      "intent": "REQ-plain-key-unchanged",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "plain-key-unchanged-s1",
+      "check": "c3",
+      "intent": "REQ-plain-key-unchanged",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "unsigned-encoded-key-rejected-s1",
+      "check": "c1",
+      "intent": "REQ-unsigned-encoded-key-rejected",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    },
+    {
+      "case": "unsigned-encoded-key-rejected-s1",
+      "check": "c2",
+      "intent": "REQ-unsigned-encoded-key-rejected",
+      "role": "gating",
+      "before": "pass",
+      "after": "pass",
+      "before_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "after_counts": {
+        "pass": 1,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verdict": "holds"
+    }
+  ],
+  "run_plan": {
+    "attempts": null,
+    "pass_rule": "all",
+    "agent": "codexlb_bridge_agent:CodexLbBridgeAgent",
+    "model": null,
+    "source": "baseline",
+    "attempts_by_case": {
+      "b64-literal-key-unchanged-s1": 1,
+      "encoded-key-header-s1": 1,
+      "foreign-control-key-rejected-s1": 1,
+      "lf-key-forward-s1": 1,
+      "lf-key-forward-s2": 1,
+      "malformed-encoded-key-s1": 1,
+      "other-metadata-fail-closed-s1": 1,
+      "plain-key-unchanged-s1": 1,
+      "unsigned-encoded-key-rejected-s1": 1
+    }
+  },
+  "tier": "light",
+  "strength": {
+    "attempts": null,
+    "pass_all_chance": null,
+    "single_sample": false,
+    "sentence": "Light tier: the packages ran with the network sealed, no model was called, and each check ran once. That shows only that code whose result is fixed holds in these scenarios.",
+    "finals_of_change": {
+      "total": 0,
+      "failed": 0,
+      "unverified": 0
+    },
+    "unknown_attempts": {
+      "attempts": 9,
+      "unknown": 0,
+      "full_runs": 1,
+      "partial_runs": 0
+    }
+  },
+  "accepted_verdicts": [],
+  "final_runs_of_change": {
+    "total": 0,
+    "failed": 0,
+    "unverified": 0,
+    "runs": []
+  },
+  "unknown_attempts": {
+    "attempts": 9,
+    "unknown": 0,
+    "full_runs": 1,
+    "partial_runs": 0,
+    "runs": []
+  },
+  "lines": [
+    {
+      "package": "b64-literal-key-unchanged-s1",
+      "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `b64:c2lkLTEyMw==`",
+      "checks": [
+        "c1"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "literal-key-escaped-on-the-wire"
+        ]
+      }
+    },
+    {
+      "package": "b64-literal-key-unchanged-s1",
+      "then": "the owner authenticates the forward",
+      "checks": [
+        "c2"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "owner-decodes-literal-key-and-refuses"
+        ]
+      }
+    },
+    {
+      "package": "b64-literal-key-unchanged-s1",
+      "then": "the affinity key the owner reads is exactly `b64:c2lkLTEyMw==`",
+      "checks": [
+        "c3"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "owner-hands-on-decoded-key"
+        ]
+      }
+    },
+    {
+      "package": "encoded-key-header-s1",
+      "then": "the forward's `x-codex-bridge-affinity-key-b64` header is the padded URL-safe Base64 of the key's UTF-8 bytes",
+      "checks": [
+        "c1"
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "encoded-key-without-padding"
+        ]
+      }
+    },
+    {
+      "package": "encoded-key-header-s1",
+      "then": "the forward carries no `x-codex-bridge-affinity-key` header",
+      "checks": [
+        "c2"
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "plain-key-header-also-sent"
+        ]
+      }
+    },
+    {
+      "package": "foreign-control-key-rejected-s1",
+      "then": "the attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "checks": [
+        "c1"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "refused-under-another-code"
+        ]
+      }
+    },
+    {
+      "package": "foreign-control-key-rejected-s1",
+      "then": "the owner receives no request",
+      "checks": [
+        "c2"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "refused-after-sending"
+        ]
+      }
+    },
+    {
+      "package": "lf-key-forward-s1",
+      "then": "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+      "checks": [
+        "c1"
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": []
+      }
+    },
+    {
+      "package": "lf-key-forward-s1",
+      "then": "the owner authenticates the forward",
+      "checks": [
+        "c2"
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "owner-errors-on-encoded-thread-key"
+        ]
+      }
+    },
+    {
+      "package": "lf-key-forward-s1",
+      "then": "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed",
+      "checks": [
+        "c3"
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "owner-drops-leading-line-feed"
+        ]
+      }
+    },
+    {
+      "package": "lf-key-forward-s2",
+      "then": "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+      "checks": [
+        "c1"
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": []
+      }
+    },
+    {
+      "package": "lf-key-forward-s2",
+      "then": "the owner authenticates the forward",
+      "checks": [
+        "c2"
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "encoded-key-accepted-unsigned"
+        ]
+      }
+    },
+    {
+      "package": "lf-key-forward-s2",
+      "then": "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed",
+      "checks": [
+        "c3"
+      ],
+      "proof": {
+        "sources": [
+          "baseline_failure",
+          "counterexample"
+        ],
+        "baseline": "20261208-115524-eeee",
+        "counterexamples": [
+          "owner-drops-leading-line-feed"
+        ]
+      }
+    },
+    {
+      "package": "malformed-encoded-key-s1",
+      "then": "the owner answers each with status 400",
+      "checks": [
+        "c1"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "non-utf8-key-answered-500"
+        ]
+      }
+    },
+    {
+      "package": "malformed-encoded-key-s1",
+      "then": "each answer's error code is `bridge_forward_invalid`",
+      "checks": [
+        "c2"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "undecodable-key-own-error-code"
+        ]
+      }
+    },
+    {
+      "package": "other-metadata-fail-closed-s1",
+      "then": "each attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+      "checks": [
+        "c1"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "turn-state-fails-without-refusal"
+        ]
+      }
+    },
+    {
+      "package": "other-metadata-fail-closed-s1",
+      "then": "the owner receives no request",
+      "checks": [
+        "c2"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "turn-state-sent-before-refusal"
+        ]
+      }
+    },
+    {
+      "package": "plain-key-unchanged-s1",
+      "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `sid-123`",
+      "checks": [
+        "c1"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "every-key-in-encoded-header"
+        ]
+      }
+    },
+    {
+      "package": "plain-key-unchanged-s1",
+      "then": "the owner authenticates the forward",
+      "checks": [
+        "c2"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "signature-covers-encoded-key"
+        ]
+      }
+    },
+    {
+      "package": "plain-key-unchanged-s1",
+      "then": "the affinity key the owner reads is exactly `sid-123`",
+      "checks": [
+        "c3"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "owner-puts-line-feed-before-key"
+        ]
+      }
+    },
+    {
+      "package": "unsigned-encoded-key-rejected-s1",
+      "then": "the owner answers with status 400",
+      "checks": [
+        "c1"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "planted-key-refused-as-forbidden"
+        ]
+      }
+    },
+    {
+      "package": "unsigned-encoded-key-rejected-s1",
+      "then": "the answer's error code is `bridge_forward_invalid`",
+      "checks": [
+        "c2"
+      ],
+      "proof": {
+        "sources": [
+          "counterexample"
+        ],
+        "baseline": null,
+        "counterexamples": [
+          "planted-key-refused-under-another-code"
+        ]
+      }
+    }
+  ],
+  "final_run": null,
+  "screen_run": null,
+  "history": [
+    {
+      "run_id": "20261208-132132-b202",
+      "role": null,
+      "verdict": "pass",
+      "code_digest": "sha256:716fae594bf52c379c57afa94d902bdb5be45d352514f50ba79624ede0737ac3"
+    },
+    {
+      "run_id": "20261208-132714-948f",
+      "role": null,
+      "verdict": "pass",
+      "code_digest": "sha256:3e649669771139c3bd02a1df624bc0b16f92ee836998359c1b12d2af44dbfd31"
+    },
+    {
+      "run_id": "20261208-134350-8c89",
+      "role": null,
+      "verdict": "pass",
+      "code_digest": "sha256:7577d3a09971d8a15c913be4b4a6f051f126a829dc0e865def435837d6656d77"
+    }
+  ],
+  "changed_packages": [],
+  "review": {
+    "id": "review-1",
+    "at": "2026-12-08T13:47:27.204Z",
+    "run_id": "20261208-134350-8c89",
+    "code_digest": "sha256:7577d3a09971d8a15c913be4b4a6f051f126a829dc0e865def435837d6656d77",
+    "reviewer": "subagent",
+    "by": null,
+    "findings": {
+      "special_cases": false,
+      "outside_spec": true,
+      "side_effects": true
+    },
+    "notes": "Reviewed by two fresh-context subagents (Claude Opus 5.5) that saw the code, the Spec, the packages and run 20261208-132714-948f, not the implementer's reasoning: one answered the four questions above, one ran an adversarial correctness and security review. The adversarial review found no bug in the application change; it found two test-strength gaps (no test of a non-canonical encoding of a validly signed thread key; the both-headers rule not pinned by any test). Two tests were then added to tests/unit/test_http_bridge_forwarding.py and the malformed-value tests now assert the affinity-key error message; the application file is byte-identical to the reviewed one (sha256 56b33840...). A third fresh subagent verified the new tests fail when their rule is removed and pass otherwise. Run 20261208-134350-8c89 is the full run on this code (all 22 checks pass). First reviewer's notes: Verdict: the application change is narrow, general and consistent with the requirement spec. I found no special-casing and no change to signatures. Things the user should know before accepting: (1) The eval's anchored case does not exercise the legacy primary signature or the real durable-anchor lookup. Signature-v2 always decides, and the anchor check is replaced by a stand-in; only the unit tests cover the primary-signature path. (2) Rolling upgrades are untested. By code reading, a new origin sending to an old owner fails with a 400 at the owner and then recovers locally, rather than failing at the origin. (3) The owner applies extra strictness beyond the spec (both headers present, non-thread decoded key), and it is documented only in the upstream-style delta. (4) The malformed-encoded-key and unsigned-encoded-key checks also passed before the change, because the old owner ignored the b64 header and the signature then mismatched. They do not prove the new decoder works; the new unit tests at tests/unit/test_http_bridge_forwarding.py:1941-1977 do. The checkout was left unmodified (git status was the same before and after the test runs; I set PYTHONDONTWRITEBYTECODE and used -p no:cacheprovider). Reviewer preamble on flips: All eight flips come from the change doing what the checks describe. Before the change, the origin's _validate_bridge_forward_context_headers rejected the line-feed key before posting, so nothing reached the wire and every check failed. After it: None of the eight passes for a reason unrelated to the change. Locally, tests/unit/test_http_bridge_forwarding.py passed (112 tests), and so did the forward-related subset of tests/unit/test_proxy_http_bridge.py (28 tests). Special cases: No special-casing found. The package inputs are thread_id \"eval-thread-0001\", the plain keys \"control-key\", \"sid-123\" and \"b64:c2lkLTEyMw==\", \"cache\\u0000key\" of kind prompt_cache, and the corrupt values \"!!!not-base64!!!\", \"/w==\" and \"YQ\". None of them appears in app code. The only literals the change adds are the header name (http_bridge_forwarding.py:75), the kind \"thread_header\" (144), and a structural regex (145-147). The regex is the prefix _CODEX_SELECTION_KEY_PREFIX imported from affinity.py:44, then \":thread_header:\", then thread_only or process_thread, then 64 hex characters. That is exactly the format affinity.py:205-221 produces for any thread-id, so it is general logic and not a match on the eval's key. The decoder (162-177) is generic, strict, canonical Base64 with a re-encode check. The literal \"b64:c2lkLTEyMw==\" appears only in the unit tests, and the code gives \"b64:\" no meaning.",
+    "answers_digest": "sha256:a69d325cf4cc24a4c40f668cc05878c5258193f1fc70fa2bf808c3671cfe45e4"
+  },
+  "reviews": [
+    {
+      "id": "review-1",
+      "at": "2026-12-08T13:47:27.204Z",
+      "run_id": "20261208-134350-8c89",
+      "code_digest": "sha256:7577d3a09971d8a15c913be4b4a6f051f126a829dc0e865def435837d6656d77",
+      "reviewer": "subagent",
+      "by": null,
+      "findings": {
+        "special_cases": false,
+        "outside_spec": true,
+        "side_effects": true
+      },
+      "notes": "Reviewed by two fresh-context subagents (Claude Opus 5.5) that saw the code, the Spec, the packages and run 20261208-132714-948f, not the implementer's reasoning: one answered the four questions above, one ran an adversarial correctness and security review. The adversarial review found no bug in the application change; it found two test-strength gaps (no test of a non-canonical encoding of a validly signed thread key; the both-headers rule not pinned by any test). Two tests were then added to tests/unit/test_http_bridge_forwarding.py and the malformed-value tests now assert the affinity-key error message; the application file is byte-identical to the reviewed one (sha256 56b33840...). A third fresh subagent verified the new tests fail when their rule is removed and pass otherwise. Run 20261208-134350-8c89 is the full run on this code (all 22 checks pass). First reviewer's notes: Verdict: the application change is narrow, general and consistent with the requirement spec. I found no special-casing and no change to signatures. Things the user should know before accepting: (1) The eval's anchored case does not exercise the legacy primary signature or the real durable-anchor lookup. Signature-v2 always decides, and the anchor check is replaced by a stand-in; only the unit tests cover the primary-signature path. (2) Rolling upgrades are untested. By code reading, a new origin sending to an old owner fails with a 400 at the owner and then recovers locally, rather than failing at the origin. (3) The owner applies extra strictness beyond the spec (both headers present, non-thread decoded key), and it is documented only in the upstream-style delta. (4) The malformed-encoded-key and unsigned-encoded-key checks also passed before the change, because the old owner ignored the b64 header and the signature then mismatched. They do not prove the new decoder works; the new unit tests at tests/unit/test_http_bridge_forwarding.py:1941-1977 do. The checkout was left unmodified (git status was the same before and after the test runs; I set PYTHONDONTWRITEBYTECODE and used -p no:cacheprovider). Reviewer preamble on flips: All eight flips come from the change doing what the checks describe. Before the change, the origin's _validate_bridge_forward_context_headers rejected the line-feed key before posting, so nothing reached the wire and every check failed. After it: None of the eight passes for a reason unrelated to the change. Locally, tests/unit/test_http_bridge_forwarding.py passed (112 tests), and so did the forward-related subset of tests/unit/test_proxy_http_bridge.py (28 tests). Special cases: No special-casing found. The package inputs are thread_id \"eval-thread-0001\", the plain keys \"control-key\", \"sid-123\" and \"b64:c2lkLTEyMw==\", \"cache\\u0000key\" of kind prompt_cache, and the corrupt values \"!!!not-base64!!!\", \"/w==\" and \"YQ\". None of them appears in app code. The only literals the change adds are the header name (http_bridge_forwarding.py:75), the kind \"thread_header\" (144), and a structural regex (145-147). The regex is the prefix _CODEX_SELECTION_KEY_PREFIX imported from affinity.py:44, then \":thread_header:\", then thread_only or process_thread, then 64 hex characters. That is exactly the format affinity.py:205-221 produces for any thread-id, so it is general logic and not a match on the eval's key. The decoder (162-177) is generic, strict, canonical Base64 with a re-encode check. The literal \"b64:c2lkLTEyMw==\" appears only in the unit tests, and the code gives \"b64:\" no meaning.",
+      "answers_digest": "sha256:a69d325cf4cc24a4c40f668cc05878c5258193f1fc70fa2bf808c3671cfe45e4",
+      "flips": [
+        {
+          "case": "encoded-key-header-s1",
+          "check": "c1",
+          "explained_by": "(a) encoded-key-header c1. At app/modules/proxy/http_bridge_forwarding.py:394-395, build_owner_forward_headers writes x-codex-bridge-affinity-key-b64 = base64.urlsafe_b64encode(key.encode(\"utf-8\")) (line 158-159), which is padded URL-safe Base64 of the UTF-8 bytes. It does this only when _is_thread_selection_affinity (150-155) matches kind \"thread_header\" and the full pattern at 145-147."
+        },
+        {
+          "case": "encoded-key-header-s1",
+          "check": "c2",
+          "explained_by": "(b) encoded-key-header c2. The else branch at 396-397 is the only place that sets the plain header, and line 371 drops any client-supplied x-codex-bridge-* header, so the plain header cannot show up."
+        },
+        {
+          "case": "lf-key-forward-s1",
+          "check": "c1",
+          "explained_by": "(c) lf-key-forward s1/s2 c1. At 208-211 the matched thread key is no longer checked as a raw header value, so the origin's check at 345 stops raising and the client posts (258-264). Every other field is still checked (212-229)."
+        },
+        {
+          "case": "lf-key-forward-s1",
+          "check": "c2",
+          "explained_by": "(d) s1/s2 c2. On the owner, parse_forwarded_request decodes the key before it builds the context (477-488). The signature-v2 check at 504-514 then covers the decoded key exactly as the origin signed it at 433 and 770, so it validates. Note that in the eval the anchored case (s1) also authenticates through signature-v2. The harness lists this as an open gap: the primary signature never decides, and the durable-bridge anchor check is replaced by a stand-in. So the \"legacy primary signature\" path the spec names for s1 is not what the eval exercises. Only the unit test tests/unit/test_http_bridge_forwarding.py:1851 covers it. I traced the code and it holds: the key contains no \"|\", so the check at 602-621 passes, and the legacy join at 683-701 includes the key."
+        },
+        {
+          "case": "lf-key-forward-s1",
+          "check": "c3",
+          "explained_by": "(e) s1/s2 c3. _forwarded_affinity_key (563-577) strips only the encoded text (574), and returns the decoded key without passing it through _optional_header (651-655). That function's .strip() would have removed the leading LF. api.py:1552 then hands that exact key on as forwarded_affinity_key."
+        },
+        {
+          "case": "lf-key-forward-s2",
+          "check": "c1",
+          "explained_by": "(c) lf-key-forward s1/s2 c1. At 208-211 the matched thread key is no longer checked as a raw header value, so the origin's check at 345 stops raising and the client posts (258-264). Every other field is still checked (212-229)."
+        },
+        {
+          "case": "lf-key-forward-s2",
+          "check": "c2",
+          "explained_by": "(d) s1/s2 c2. On the owner, parse_forwarded_request decodes the key before it builds the context (477-488). The signature-v2 check at 504-514 then covers the decoded key exactly as the origin signed it at 433 and 770, so it validates. Note that in the eval the anchored case (s1) also authenticates through signature-v2. The harness lists this as an open gap: the primary signature never decides, and the durable-bridge anchor check is replaced by a stand-in. So the \"legacy primary signature\" path the spec names for s1 is not what the eval exercises. Only the unit test tests/unit/test_http_bridge_forwarding.py:1851 covers it. I traced the code and it holds: the key contains no \"|\", so the check at 602-621 passes, and the legacy join at 683-701 includes the key."
+        },
+        {
+          "case": "lf-key-forward-s2",
+          "check": "c3",
+          "explained_by": "(e) s1/s2 c3. _forwarded_affinity_key (563-577) strips only the encoded text (574), and returns the decoded key without passing it through _optional_header (651-655). That function's .strip() would have removed the leading LF. api.py:1552 then hands that exact key on as forwarded_affinity_key."
+        }
+      ]
+    }
+  ],
+  "self_review": false,
+  "review_findings": [
+    {
+      "review": "review-1",
+      "reviewer": "subagent",
+      "finding": "outside_spec",
+      "detail": "The requirement spec (openspec/changes/forward-lf-affinity-key/specs/owner-forward-affinity-key/spec.md) does not ask for these behaviours: (1) The owner rejects a forward that carries both the plain and the encoded key header (http_bridge_forwarding.py:571-572). Harmless: the origin never sends both, and line 371 strips client-planted x-codex-bridge-* headers. (2) The owner rejects an encoded value that decodes cleanly when the decoded key is not a thread selection key, or when the kind is not \"thread_header\" (575-576). The spec only asks for rejection of corrupt values and of keys the signature does not cover. This is stricter but harmless, since it confines the new header to its single use. Same 400 bridge_forward_invalid. (3) The affinity-key check now runs before signature verification (477-480), and has its own message, \"Internal bridge forward affinity key is invalid\" (580-588). So a corrupt encoded header on an unsigned or tampered forward gets that message rather than the signature message. Same status and code; harmless. (4) Whitespace around the encoded value is tolerated (574). Harmless. (5) Encoding depends on the exact key format. If affinity.py ever changes the thread-key layout (new scope, new version prefix), those keys silently go back to the old fail-closed refusal at the origin. This is a maintenance coupling, not a current behaviour change. The upstream-style delta (openspec/changes/encode-thread-affinity-owner-forward/specs/sticky-session-operations/spec.md) documents (1) and (2), so they are spelled out there, but they are outside the acceptance spec. The working tree also modifies .dockerignore, which is outside the reviewed app/tests scope."
+    },
+    {
+      "review": "review-1",
+      "reviewer": "subagent",
+      "finding": "side_effects",
+      "detail": "Callers: build_owner_forward_headers is called in app only by HTTPBridgeOwnerClient.stream_responses (http_bridge_forwarding.py:258). parse_forwarded_request is called only by api.py:1503. _validate_bridge_forward_context_headers is called only by build_owner_forward_headers (345). Public function signatures are unchanged. Signature fields and formats are unchanged: both signatures still cover context.original_affinity_key (689, 770), now the decoded key, so a same-version cluster verifies exactly as before. Rolling upgrade (not simulated; the harness says so): a new origin sending to an old owner puts the key only in the b64 header, which the old owner ignores. The old owner reads kind thread_header with no key, both signatures fail, and it answers 400 bridge_forward_invalid (\"signature is invalid\"). The origin records that as RECEIVER_REJECTED (http_bridge_forwarding.py:273-277; owner_forwarding.py:474-478), which still allows local recovery (owner_forwarding.py:192-198). Before the change the origin's own refusal was NOT_DISPATCHED, which allows the same recovery. So mixed versions behave about as before, plus one wasted round trip and an owner-side 400 log line. An old origin sending to a new owner is unchanged: the old origin still refuses before sending. On the owner, the b64 header is removed with the other x-codex-bridge-* headers before the request moves on (api.py:6736). Logging: bridge event logs hash the key (_service/http_bridge/helpers.py:3859), so the LF key reaching the owner adds no raw-key logging. Other affinity kinds: session_header, turn_state, prompt_cache and fork keys never carry the LF namespace in bridge keys; fork keys are sha256 hex (helpers.py:1868-1878, 1950-1953, 1987-1990). Any LF key of another kind still fails closed at the origin (unit test at tests/unit/test_http_bridge_forwarding.py:1901). The new import of the private _CODEX_SELECTION_KEY_PREFIX (http_bridge_forwarding.py:34) adds no import cycle. Importing this module on its own already fails with a circular import at HEAD; I checked a git-archive copy of HEAD in the scratchpad. The real anchored-path check on the owner (validate_http_bridge_legacy_forward_anchor, streaming.py:894-917) is now reached with the LF key for the first time. Neither the eval nor the new tests run it against a real durable-bridge lookup."
+    }
+  ],
+  "map_scope": null,
+  "checks_confirmation": {
+    "id": "sha256:4cceb9f6c2c20b1193078fe3f84a04205c4e343f9352d595ed27215c3e241add",
+    "at": "2026-12-08T13:18:07.342Z",
+    "by": "DeanOuY",
+    "ref": "Claude Code chat, 2026-12-08: the user replied \"确认\" to the question whether to confirm the 22 checks and the light-tier run plan as they are and start the fix (Spec gaps to be covered by unit tests in the upstream PR)",
+    "kind": "initial",
+    "review_origin": "review"
+  },
+  "loop_confirmation": {
+    "id": "sha256:4cceb9f6c2c20b1193078fe3f84a04205c4e343f9352d595ed27215c3e241add",
+    "at": "2026-12-08T13:18:07.342Z"
+  },
+  "changed_since_confirmation": [],
+  "revisions": [],
+  "self_review_lines": [],
+  "manual": [],
+  "loop_consent": {
+    "via": "confirmation",
+    "confirmation": "sha256:4cceb9f6c2c20b1193078fe3f84a04205c4e343f9352d595ed27215c3e241add",
+    "by": "DeanOuY",
+    "ref": "Claude Code chat, 2026-12-08: the user replied \"确认\" to the question whether to confirm the 22 checks and the light-tier run plan as they are and start the fix (Spec gaps to be covered by unit tests in the upstream PR)",
+    "at": "2026-12-08T13:18:07.342Z"
+  },
+  "start_code": {
+    "commit": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+    "digest": "sha256:0b918f5a1b8dffabe46dc9365c866893344d84e52116092a80b04aec21b9e8bf",
+    "patch": ".genesis/edd/forward-lf-affinity-key/loop-start.patch",
+    "uncommitted_files": [
+      ".dockerignore"
+    ]
+  },
+  "worktree_moved": false,
+  "moved_files": [],
+  "pre_loop": {
+    "runs": 2,
+    "full_runs": 0,
+    "partial_runs": 2,
+    "head_runs": [],
+    "trials": [
+      "20261208-101545-2fa5",
+      "20261208-101744-a66a"
+    ],
+    "minutes": 0.8,
+    "cost_usd": null,
+    "failures": 1,
+    "failed_runs": [
+      "20261208-101545-2fa5"
+    ],
+    "passed": [],
+    "lost": []
+  },
+  "disputes": [],
+  "project_tests": [
+    {
+      "at": "2026-12-08T13:51:12.935Z",
+      "command": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit tests/simulation tests/test_request_logs_options_api.py tests/integration/test_http_responses_bridge.py",
+      "exit_code": 1,
+      "summary": "10956 passed, 4 failed, 100 skipped, 1 xfailed. The 4 failures (test_codex_body_capture_guards temporary-filesystem refusal, test_native_egress events4, two shield-oracle simulation tests) fail identically with the original http_bridge_forwarding.py restored, so they predate this change (host and Python 3.15 dependent). Includes the two tests added after the final review.",
+      "code_digest": "sha256:7577d3a09971d8a15c913be4b4a6f051f126a829dc0e865def435837d6656d77",
+      "commit": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+      "uncommitted_files": [
+        ".dockerignore",
+        "app/modules/proxy/http_bridge_forwarding.py",
+        "tests/unit/test_http_bridge_forwarding.py",
+        "tests/unit/test_proxy_http_bridge.py"
+      ],
+      "recorded_by": "agent"
+    }
+  ],
+  "budget": {
+    "iterations": 5,
+    "minutes": null,
+    "run_minutes": 30
+  },
+  "budget_original": {
+    "iterations": 5,
+    "minutes": null,
+    "run_minutes": 30
+  },
+  "budget_revisions": [],
+  "budget_by_run": [
+    {
+      "run_id": "20261208-132132-b202",
+      "side": "head",
+      "scope": "full",
+      "revision": 0,
+      "budget": {
+        "iterations": 5,
+        "minutes": null,
+        "run_minutes": 30
+      }
+    },
+    {
+      "run_id": "20261208-132714-948f",
+      "side": "head",
+      "scope": "full",
+      "revision": 0,
+      "budget": {
+        "iterations": 5,
+        "minutes": null,
+        "run_minutes": 30
+      }
+    },
+    {
+      "run_id": "20261208-134350-8c89",
+      "side": "head",
+      "scope": "full",
+      "revision": 0,
+      "budget": {
+        "iterations": 5,
+        "minutes": null,
+        "run_minutes": 30
+      }
+    }
+  ],
+  "used": {
+    "iterations": 3,
+    "minutes": 124,
+    "run_minutes": 5.9,
+    "cost_usd": null
+  },
+  "usage": {
+    "runs": 3,
+    "full_runs": 3,
+    "partial_runs": 0,
+    "minutes": 5.9,
+    "attempts": 27,
+    "reported": 0,
+    "cost_usd": null,
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null
+  },
+  "trials": [],
+  "lost_runs": [],
+  "earlier_usage": {
+    "loops": [],
+    "outside": {
+      "runs": 2,
+      "full_runs": 0,
+      "partial_runs": 2,
+      "head_runs": [],
+      "trials": [
+        "20261208-101545-2fa5",
+        "20261208-101744-a66a"
+      ],
+      "minutes": 0.8,
+      "cost_usd": null,
+      "failures": 1,
+      "failed_runs": [
+        "20261208-101545-2fa5"
+      ],
+      "passed": [],
+      "lost": []
+    }
+  },
+  "accepted": {
+    "by": "DeanOuY",
+    "ref": "Claude Code chat, 2026-12-08: the user replied \"验收\" to the question whether to accept the fix on run 20261208-134350-8c89 after the acceptance summary (22 checks, final review, unit suite with 4 pre-existing failures, light-tier limits)",
+    "at": "2026-12-08T15:21:50.579Z"
+  }
+}

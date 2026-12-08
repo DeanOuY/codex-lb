@@ -1,0 +1,39 @@
+{
+  "commands": [
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "control-key",
+        "unanchored": true
+      }
+    },
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "prompt_cache",
+        "affinity_key": "cache\u0000key",
+        "unanchored": false
+      }
+    }
+  ],
+  "setup": [
+    0
+  ],
+  "checks": {
+    "c1": {
+      "kind": "origin_refused",
+      "commands": [
+        1
+      ],
+      "status": 400,
+      "code": "bridge_forward_invalid"
+    },
+    "c2": {
+      "kind": "owner_received_nothing",
+      "commands": [
+        1
+      ]
+    }
+  }
+}

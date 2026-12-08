@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.1",
+  "status": "confirmed",
+  "spec_ref": {
+    "id": "forward-lf-affinity-key",
+    "sha256": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1",
+    "scenario_sha256": "sha256:7ded97a11165e4d9fe60b84b829fe23888832b12ab9719d5afaa7c769ff9211c"
+  },
+  "scenario": {
+    "requirement": "REQ-unsigned-encoded-key-rejected",
+    "name": "A thread key planted on a forward signed for another key",
+    "manual": []
+  },
+  "dependencies": [
+    {
+      "name": "the network between two replicas",
+      "mode": "simulated",
+      "stand_in": "the service `wire`, an HTTP/1.1 relay that passes each request on unchanged and records it with the owner's answer"
+    },
+    {
+      "name": "what the owner's bridge route calls in production: the client API-key lookup, the durable-bridge anchor lookup, account selection and the upstream Responses call",
+      "mode": "simulated",
+      "stand_in": "code in the kit's replica.py that accepts every forward the route hands on and answers with a two-event stream naming the affinity kind and key it was handed"
+    },
+    {
+      "name": "the bridge signing key both replicas share",
+      "mode": "frozen",
+      "stand_in": "a fixed synthetic key file from the kit, mounted into `main`"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "intent": "REQ-unsigned-encoded-key-rejected",
+      "then": "the owner answers with status 400",
+      "expect": "the owner answers with status 400",
+      "role": "gating"
+    },
+    {
+      "id": "c2",
+      "intent": "REQ-unsigned-encoded-key-rejected",
+      "then": "the answer's error code is `bridge_forward_invalid`",
+      "expect": "the answer's error code is `bridge_forward_invalid`",
+      "role": "gating"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "planted-key-refused-as-forbidden",
+      "origin": "review",
+      "note": "The owner refuses the forward that carries a planted thread key under the error code `bridge_forward_invalid`, but answers with status 403 instead of 400.",
+      "then": "the owner answers with status 400",
+      "expect": {
+        "c1": "fail",
+        "c2": "pass"
+      }
+    },
+    {
+      "name": "planted-key-refused-under-another-code",
+      "origin": "review",
+      "note": "The owner answers the forward that carries a planted thread key with status 400, but under the error code `bridge_forward_invalid_signature` instead of `bridge_forward_invalid`.",
+      "then": "the answer's error code is `bridge_forward_invalid`",
+      "expect": {
+        "c1": "pass",
+        "c2": "fail"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "commands": [
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "control-key",
+        "unanchored": true
+      }
+    },
+    {
+      "run": "forward",
+      "input": {
+        "thread_id": "eval-thread-0001",
+        "unanchored": true
+      }
+    }
+  ],
+  "setup": [
+    0
+  ],
+  "checks": {
+    "c1": {
+      "kind": "wire_header_is",
+      "command": 1,
+      "header": "x-codex-bridge-affinity-key-b64",
+      "expect": {
+        "b64_of_origin_key": true
+      }
+    },
+    "c2": {
+      "kind": "wire_header_absent",
+      "command": 1,
+      "header": "x-codex-bridge-affinity-key"
+    }
+  }
+}

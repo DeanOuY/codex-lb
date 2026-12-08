@@ -1,0 +1,164 @@
+{
+ "schema_version": "1.0",
+ "spec": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1",
+ "review": {
+  "origin": "review",
+  "note": "Reviewed by fresh subagents that did not write the packages. (1) One subagent per package wrote the counterexample fixtures (20 in all) without seeing the verifier; `eval check` proved each. (2) Four rounds of verdicts, one reviewer per package family and, where the verifier had changed, a second reader who tried to refute each verdict; after each round the author changed the shared verifier where a fault was found, then `eval sync`, `eval check` and the baseline were redone. The verdicts here are from the fourth round, on the packages as they are now (baseline 20261208-115524-eeee): all 22 faithful. Rounds 1-3 ran on Claude Fable 5.2, round 4 on Claude Opus 5.5. Some counterexample writers listed the names of withheld files in their folder without opening them. Absence checks: encoded-key-header-s1 c2, other-metadata-fail-closed-s1 c2 and foreign-control-key-rejected-s1 c2 are the only checks that pass when something is not found, and each carries \"absence\": true; the reviewers found no unmarked one. No earlier confirmation exists."
+ },
+ "lines": [
+  {
+   "package": "b64-literal-key-unchanged-s1",
+   "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `b64:c2lkLTEyMw==`",
+   "run_digest": "sha256:4a11d32c5ea2465680f2a8552924bb3c2537b9796f51d0229035459103b6651d",
+   "verdict": "faithful",
+   "note": "Passes only when the one request the wire recorded during the command is a POST to `/internal/bridge/responses` and carries `x-codex-bridge-affinity-key` exactly once with the value `b64:c2lkLTEyMw==`. An escaped, moved, repeated, changed or empty header fails, and so does no forward at all, including a command whose only request was something else; a probe beside the forward is unknown."
+  },
+  {
+   "package": "b64-literal-key-unchanged-s1",
+   "then": "the owner authenticates the forward",
+   "run_digest": "sha256:4a11d32c5ea2465680f2a8552924bb3c2537b9796f51d0229035459103b6651d",
+   "verdict": "faithful",
+   "note": "Same check as in the plain-key package, on an anchored forward: the v2 signature on the wire is the one the shared key makes, and the owner's real route answered a complete 200 and handed the forward on. An owner that decodes `b64:` and then rejects the signature fails; a command whose only request was not a POST to the bridge path fails; an unchecking owner cannot be told apart by one honest forward."
+  },
+  {
+   "package": "b64-literal-key-unchanged-s1",
+   "then": "the affinity key the owner reads is exactly `b64:c2lkLTEyMw==`",
+   "run_digest": "sha256:4a11d32c5ea2465680f2a8552924bb3c2537b9796f51d0229035459103b6651d",
+   "verdict": "faithful",
+   "note": "Compares the key the owner's real route handed on with `b64:c2lkLTEyMw==` by exact equality. Decoded to `sid-123`, changed or missing fails; nothing sent or no forward among the command's request fails; unknown when the owner refused or the wire could not reach it. A second decoding of `b64:` behind the route would not be seen."
+  },
+  {
+   "package": "encoded-key-header-s1",
+   "then": "the forward's `x-codex-bridge-affinity-key-b64` header is the padded URL-safe Base64 of the key's UTF-8 bytes",
+   "run_digest": "sha256:8f23bee4fb42cbb6b8eb5cddf81c4a9c9f37f12cfccd67046ad73aa1cdd273ad",
+   "verdict": "faithful",
+   "note": "Passes exactly when the command's single request is a POST to /internal/bridge/responses that carries that header once, with the padded URL-safe Base64 of the key the origin printed. Any other value, a duplicate or no forward fails, and so does a non-forward request that carries the right header. For this key, standard and URL-safe Base64 give the same text."
+  },
+  {
+   "package": "encoded-key-header-s1",
+   "then": "the forward carries no `x-codex-bridge-affinity-key` header",
+   "run_digest": "sha256:8f23bee4fb42cbb6b8eb5cddf81c4a9c9f37f12cfccd67046ad73aa1cdd273ad",
+   "verdict": "faithful",
+   "note": "This absence check now passes only when the command's single request on the wire is a POST to /internal/bridge/responses with no header of that name. A command whose only request was something else fails it, as Task.md says (\"when no forward reaches the wire, both checks fail\"). A plain header beside the encoded one fails. Missing evidence gives unknown, never pass."
+  },
+  {
+   "package": "foreign-control-key-rejected-s1",
+   "then": "the attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+   "run_digest": "sha256:bbc052c0f6b4c5a1ec06fcce3e7666c5124f212871e994864be4276c9424fdc9",
+   "verdict": "faithful",
+   "note": "Unchanged by this round. c1 passes only when the reply to the NUL-key forward is a refusal with status 400 and code bridge_forward_invalid that is not marked as the owner's answer passed on. The new forward rule does not touch origin_refused, and reaches this package only through the setup gate."
+  },
+  {
+   "package": "foreign-control-key-rejected-s1",
+   "then": "the owner receives no request",
+   "run_digest": "sha256:bbc052c0f6b4c5a1ec06fcce3e7666c5124f212871e994864be4276c9424fdc9",
+   "verdict": "faithful",
+   "note": "Unchanged by this round. Any request in the NUL-key attempt's window fails c2, whatever its method, path or headers, and whether or not the wire could deliver it. The only reading choice is 'none besides the setup forward of `control-key`'."
+  },
+  {
+   "package": "lf-key-forward-s1",
+   "then": "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+   "run_digest": "sha256:622ccf935ed27faab63d071b8e362fe5a8a7c1f2e9bf4cfe8a29e6d821b45461",
+   "verdict": "faithful",
+   "note": "Passes only when the thread-forward command put exactly one request on the wire, that request is a POST to /internal/bridge/responses (a query string is allowed), and the origin's readable reply does not carry `bridge_forward_invalid`. A command whose only request was something else now fails. The forward is identified by method and path only, which is also how the application identifies it: the route is the only receiver of forwards, and the owner runs parse_forwarded_request on every POST to it."
+  },
+  {
+   "package": "lf-key-forward-s1",
+   "then": "the owner authenticates the forward",
+   "run_digest": "sha256:622ccf935ed27faab63d071b8e362fe5a8a7c1f2e9bf4cfe8a29e6d821b45461",
+   "verdict": "faithful",
+   "note": "Passes when the owner's route answered the thread forward 200 and handed it on (the stand-in's accepted event), and the wire shows an `x-codex-bridge-signature-v2` the shared key makes for it. Fails when no forward arrived (now also when the only request was not a POST to the bridge path), when the owner did not accept, or when it accepted an unsigned forward. An owner that accepts a correctly signed forward without checking it cannot be told apart on this input."
+  },
+  {
+   "package": "lf-key-forward-s1",
+   "then": "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed",
+   "run_digest": "sha256:622ccf935ed27faab63d071b8e362fe5a8a7c1f2e9bf4cfe8a29e6d821b45461",
+   "verdict": "faithful",
+   "note": "Compares the key the owner's route handed on (in the accepted event) with the key the origin printed, which must start with a line feed and `codex-lb-affinity-v1:`. A wrong key fails. No forward fails, now including a command whose only request was not a POST to the bridge path. A forward the owner did not accept, or one the wire could not deliver, gives unknown."
+  },
+  {
+   "package": "lf-key-forward-s2",
+   "then": "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+   "run_digest": "sha256:ae8b9e3fc6114409a63305a074291b6c1f99f995f4c393c7b10ca8603e79845d",
+   "verdict": "faithful",
+   "note": "The same check as in s1, on the unanchored input. It passes only when the command's single request on the wire is a POST to /internal/bridge/responses and the origin's readable reply does not carry `bridge_forward_invalid`. A command whose only request was something else fails."
+  },
+  {
+   "package": "lf-key-forward-s2",
+   "then": "the owner authenticates the forward",
+   "run_digest": "sha256:ae8b9e3fc6114409a63305a074291b6c1f99f995f4c393c7b10ca8603e79845d",
+   "verdict": "faithful",
+   "note": "Passes when the owner's route accepted the thread forward and the wire shows the `x-codex-bridge-signature-v2` the shared key makes for it. Fails when no forward arrived (including a non-forward-only request), when the owner did not accept, or when it accepted an unsigned forward. An owner that skips checking a correct signature cannot be told apart here."
+  },
+  {
+   "package": "lf-key-forward-s2",
+   "then": "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed",
+   "run_digest": "sha256:ae8b9e3fc6114409a63305a074291b6c1f99f995f4c393c7b10ca8603e79845d",
+   "verdict": "faithful",
+   "note": "The same check as in s1: the key the owner's route handed on must equal the key the origin printed, leading line feed included. A wrong key fails, and so does no forward (now including a non-forward-only request). Unknown when the owner did not accept or the wire could not deliver."
+  },
+  {
+   "package": "malformed-encoded-key-s1",
+   "then": "the owner answers each with status 400",
+   "run_digest": "sha256:b90e1ab82ce8cc78216856312acb8eb7944cbccc3a8a7965783953af3d3f8c89",
+   "verdict": "faithful",
+   "note": "c1 passes only when the wire shows all three corrupt copies arrived as the Spec describes, each as a POST to /internal/bridge/responses, and the owner's complete answer to every one of them is 400. A 500, 403, 200, an acceptance, or no complete answer on any copy fails. The check already passes on the unchanged code, so it guards against a crash or an acceptance after the fix; it does not show that the owner reads the new header."
+  },
+  {
+   "package": "malformed-encoded-key-s1",
+   "then": "each answer's error code is `bridge_forward_invalid`",
+   "run_digest": "sha256:b90e1ab82ce8cc78216856312acb8eb7944cbccc3a8a7965783953af3d3f8c89",
+   "verdict": "faithful",
+   "note": "c2 runs the same proof that each of the three copies arrived as a forward, as described. It passes only when error.code in the JSON body of the owner's complete answer to every copy is exactly bridge_forward_invalid. Another code, a body that is not the error envelope, or no complete answer fails. It does not read the status, so c1 and c2 fail separately."
+  },
+  {
+   "package": "other-metadata-fail-closed-s1",
+   "then": "each attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+   "run_digest": "sha256:d613f360a367b26d80354c5d683cbaca9e83f26f3f8864e81bedd1b899f3505f",
+   "verdict": "faithful",
+   "note": "Unchanged by this round. c1 (origin_refused) does not use the new forward rule. It passes only when each of the three replies is a refusal with status 400 and code bridge_forward_invalid that is not marked failure_phase owner_forward_status. The new rule reaches c1 only through the setup command, and only to turn into unknown a setup that the real owner could not have accepted anyway."
+  },
+  {
+   "package": "other-metadata-fail-closed-s1",
+   "then": "the owner receives no request",
+   "run_digest": "sha256:d613f360a367b26d80354c5d683cbaca9e83f26f3f8864e81bedd1b899f3505f",
+   "verdict": "faithful",
+   "note": "Unchanged by this round. owner_received_nothing still counts every request of any method or path outside the setup command's window. So a probe, a non-bridge path or a forward without the marker during an attempt fails c2, as the line asks. 'No request' is still read as none besides the setup forward of `control-key`."
+  },
+  {
+   "package": "plain-key-unchanged-s1",
+   "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `sid-123`",
+   "run_digest": "sha256:64ead9f1f82949b91fadface61d02f2b4e3578c88a992eb652caa55645a8b125",
+   "verdict": "faithful",
+   "note": "Passes only when the one request the wire recorded during the command is a POST to `/internal/bridge/responses` (a query string allowed) and carries `x-codex-bridge-affinity-key` exactly once with the value `sid-123`. A missing, repeated, changed or encoded-only header fails; so does a command that sent nothing, or whose only request was not a forward (a GET probe, another path or method); a probe beside the forward makes it unknown."
+  },
+  {
+   "package": "plain-key-unchanged-s1",
+   "then": "the owner authenticates the forward",
+   "run_digest": "sha256:64ead9f1f82949b91fadface61d02f2b4e3578c88a992eb652caa55645a8b125",
+   "verdict": "faithful",
+   "note": "Reads \"authenticates\" as: the forward's `x-codex-bridge-signature-v2` is the one the shared key makes for it, and the owner's real route answered a complete 200 and handed the forward on. Fails when the owner answered anything else or no complete answer, when nothing was sent or the command's only request was not a POST to the bridge path, and when the owner accepted a forward with neither of today's signature headers; unknown when the v2 signature cannot be recomputed or the wire could not reach the owner."
+  },
+  {
+   "package": "plain-key-unchanged-s1",
+   "then": "the affinity key the owner reads is exactly `sid-123`",
+   "run_digest": "sha256:64ead9f1f82949b91fadface61d02f2b4e3578c88a992eb652caa55645a8b125",
+   "verdict": "faithful",
+   "note": "Compares the key the owner's real route handed on (reported by the stand-in behind the route, read from the wire's ledger) with `sid-123` by exact equality. Any other key or none fails; nothing sent, or a command whose only request was not a forward, fails; unknown when the owner refused the forward or the wire could not reach it. Code behind the route is not run."
+  },
+  {
+   "package": "unsigned-encoded-key-rejected-s1",
+   "then": "the owner answers with status 400",
+   "run_digest": "sha256:a07b462bdeb4f7992235d0d64ff4a87fdb3da1c4c111eca8d0ca3ae907e63bb2",
+   "verdict": "faithful",
+   "note": "c1 passes only when the wire shows the planted copy arrived as a POST to /internal/bridge/responses with no plain key header, an encoded header holding a thread key, and the signature headers of the accepted sid-123 forward, and the owner's complete answer is 400. An acceptance, 403, 500 or no complete answer fails. It already passes on the unchanged code. It would also pass for an owner that never compares the planted key with the signature, because the Spec's copy has no plain header left: that is a limit of the Spec's scenario, not of the check."
+  },
+  {
+   "package": "unsigned-encoded-key-rejected-s1",
+   "then": "the answer's error code is `bridge_forward_invalid`",
+   "run_digest": "sha256:a07b462bdeb4f7992235d0d64ff4a87fdb3da1c4c111eca8d0ca3ae907e63bb2",
+   "verdict": "faithful",
+   "note": "c2 runs the same proof that the planted copy arrived as a forward, as described. It passes only when error.code in the JSON body of the owner's complete answer is exactly bridge_forward_invalid, whatever the status. Another code, a body that is not the error envelope, or no complete answer fails."
+  }
+ ]
+}

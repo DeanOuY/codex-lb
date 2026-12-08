@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1",
+  "status": "confirmed",
+  "spec_ref": {
+    "id": "forward-lf-affinity-key",
+    "sha256": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1",
+    "scenario_sha256": "sha256:8bb0f135409c3c3eb31df5ff70bc2d58e908fc8d21dc4f1b0920ec9b0ce6e49b"
+  },
+  "scenario": {
+    "requirement": "REQ-plain-key-unchanged",
+    "name": "A plain session key",
+    "manual": []
+  },
+  "dependencies": [
+    {
+      "name": "the network between two replicas",
+      "mode": "simulated",
+      "stand_in": "the service `wire`, an HTTP/1.1 relay that passes each request on unchanged and records it with the owner's answer"
+    },
+    {
+      "name": "what the owner's bridge route calls in production: the client API-key lookup, the durable-bridge anchor lookup, account selection and the upstream Responses call",
+      "mode": "simulated",
+      "stand_in": "code in the kit's replica.py that accepts every forward the route hands on and answers with a two-event stream naming the affinity kind and key it was handed"
+    },
+    {
+      "name": "the bridge signing key both replicas share",
+      "mode": "frozen",
+      "stand_in": "a fixed synthetic key file from the kit, mounted into `main`"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "intent": "REQ-plain-key-unchanged",
+      "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `sid-123`",
+      "expect": "the forward's `x-codex-bridge-affinity-key` header is exactly `sid-123`",
+      "role": "gating"
+    },
+    {
+      "id": "c2",
+      "intent": "REQ-plain-key-unchanged",
+      "then": "the owner authenticates the forward",
+      "expect": "the owner authenticates the forward",
+      "role": "gating"
+    },
+    {
+      "id": "c3",
+      "intent": "REQ-plain-key-unchanged",
+      "then": "the affinity key the owner reads is exactly `sid-123`",
+      "expect": "the affinity key the owner reads is exactly `sid-123`",
+      "role": "gating"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "every-key-in-encoded-header",
+      "origin": "review",
+      "note": "The origin sends the plain session key `sid-123` only in encoded form, in `x-codex-bridge-affinity-key-b64`, with no `x-codex-bridge-affinity-key` header; the owner decodes it, authenticates the forward and reads `sid-123`.",
+      "then": "the forward's `x-codex-bridge-affinity-key` header is exactly `sid-123`",
+      "expect": {
+        "c1": "fail",
+        "c2": "pass",
+        "c3": "pass"
+      }
+    },
+    {
+      "name": "signature-covers-encoded-key",
+      "origin": "review",
+      "note": "The origin sends `x-codex-bridge-affinity-key: sid-123` but signs the forward for the encoded form of the key, so the owner refuses the forward with 400 `bridge_forward_invalid` and hands no key on.",
+      "then": "the owner authenticates the forward",
+      "expect": {
+        "c1": "pass",
+        "c2": "fail",
+        "c3": "unknown"
+      }
+    },
+    {
+      "name": "owner-puts-line-feed-before-key",
+      "origin": "review",
+      "note": "The forward carries `x-codex-bridge-affinity-key: sid-123` and the owner authenticates it, but the owner puts a line feed in front of the key it reads, so the key it reads is a line feed followed by `sid-123`.",
+      "then": "the affinity key the owner reads is exactly `sid-123`",
+      "expect": {
+        "c1": "pass",
+        "c2": "pass",
+        "c3": "fail"
+      }
+    }
+  ]
+}

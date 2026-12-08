@@ -1,0 +1,8 @@
+/*/runs/
+/*/checks/
+/*/loop.json
+/*/loop-start.patch
+/*/decisions.jsonl
+/*/evals/*/tests/genesis.sh
+/*/evals/*/tests/shared/
+__pycache__/

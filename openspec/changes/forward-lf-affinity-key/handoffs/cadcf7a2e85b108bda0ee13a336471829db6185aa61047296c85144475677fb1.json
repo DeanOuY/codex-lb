@@ -1,0 +1,364 @@
+{
+  "format": "genesis.spec-handoff",
+  "version": 2,
+  "change": "forward-lf-affinity-key",
+  "context": {
+    "version": 1,
+    "project_mode": "existing",
+    "code": {
+      "base_commit": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+      "working_tree_dirty": true,
+      "captured_at": "2026-12-08T06:27:43.854Z",
+      "snapshot": {
+        "commit": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+        "changed_files": [
+          ".dockerignore"
+        ],
+        "digest": "sha256:0b918f5a1b8dffabe46dc9365c866893344d84e52116092a80b04aec21b9e8bf",
+        "digest_of": "content"
+      }
+    },
+    "map": {
+      "status": "missing",
+      "reason": "not_provided"
+    },
+    "baseline": {
+      "status": "not_run",
+      "availability": "unknown"
+    },
+    "edd_version": "0.9.0",
+    "adoption": {
+      "base_commit": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+      "base_by": "default",
+      "head_at_adoption": "e1edb7612a6752ed065e5330eb5496d54decb8c5",
+      "branch": "edd-work/issue-2655",
+      "default_branch": "origin/main",
+      "dirty": true,
+      "commits_since_base": 0
+    }
+  },
+  "specs": [
+    {
+      "path": "specs/owner-forward-affinity-key/spec.md",
+      "sha256": "sha256:9ebc9f348d5161611262ee1f6dc7a18d812543daa2c3ab2b6299fc03b2cb236b",
+      "revision": 1,
+      "content": "---\ngenesis_spec: 1\nrevision: 1\nsources:\n  plan_thread_key:\n    kind: user\n    ref: conversation:2026-12-07-plan-for-issue-2655\n    quote: '含前导 `\\n` 的 thread selection key（如 `_codex_backend_identity(...)` 生成的 `\\ncodex-lb-affinity-v1:...`）走跨副本转发（同时覆盖 `original_request_unanchored=False` 与 `True`，以及接收端 `parse_forwarded_request` + `_forwarded_http_bridge_session_key`），真实走本地 HTTP/1.1 线缆往返成功且解码后的 key 与签名全部通过。'\n  plan_plain_key:\n    kind: user\n    ref: conversation:2026-12-07-plan-for-issue-2655\n    quote: '普通无控制字符的 affinity key 保持明文透传（不加 `b64:`），兼容旧版接收端'\n  plan_other_fields:\n    kind: user\n    ref: conversation:2026-12-07-plan-for-issue-2655\n    quote: '其他转发上下文字段（如 `origin_instance`、`downstream_turn_state`、`original_affinity_kind`）含控制字符时，发送端仍拒绝返回 `bridge_forward_invalid`。'\n  plan_malformed:\n    kind: user\n    ref: conversation:2026-12-07-plan-for-issue-2655\n    quote: '接收端收到损坏的 `b64:` Header 或未编码的控制字符/被篡改签名时，返回 400 `bridge_forward_invalid` 而非 500。'\n  existing_rejection_rule:\n    kind: accepted_spec\n    ref: openspec/specs/sticky-session-operations/spec.md#requirement-owner-forwarding-rejects-illegal-reconstructed-header-metadata\n    quote: 'If original affinity, downstream turn-state, file-owner, client-IP, origin/target instance, or reservation metadata contains such a character, the proxy MUST fail closed with the structured `bridge_forward_invalid` error instead of sending the owner request.'\n  agent_wire_design:\n    kind: agent\n    ref: conversation:2026-12-07-plan-review\n    quote: 'Suggestion: carry the proxy''s own line-feed keys in a new header, x-codex-bridge-affinity-key-b64, and leave x-codex-bridge-affinity-key exactly as it is today for every other key, so the text \"b64:\" gets no special meaning.'\nrequirements:\n  REQ-lf-key-forward:\n    source: plan_thread_key\n    state: explicit\n  REQ-plain-key-unchanged:\n    source: plan_plain_key\n    state: explicit\n  REQ-other-metadata-fail-closed:\n    source: plan_other_fields\n    state: explicit\n  REQ-encoded-key-header:\n    source: agent_wire_design\n    state: confirmed\n    confirmation:\n      by: DeanOuY\n      ref: conversation:2026-12-08-spec-confirm\n      quote: 5 条都同意\n  REQ-b64-literal-key-unchanged:\n    source: agent_wire_design\n    state: confirmed\n    confirmation:\n      by: DeanOuY\n      ref: conversation:2026-12-08-spec-confirm\n      quote: 5 条都同意\n  REQ-foreign-control-key-rejected:\n    source: existing_rejection_rule\n    state: confirmed\n    confirmation:\n      by: DeanOuY\n      ref: conversation:2026-12-08-spec-confirm\n      quote: 5 条都同意\n  REQ-malformed-encoded-key:\n    source: plan_malformed\n    state: confirmed\n    confirmation:\n      by: DeanOuY\n      ref: conversation:2026-12-08-spec-confirm\n      quote: 5 条都同意\n  REQ-unsigned-encoded-key-rejected:\n    source: plan_malformed\n    state: confirmed\n    confirmation:\n      by: DeanOuY\n      ref: conversation:2026-12-08-spec-confirm\n      quote: 5 条都同意\nopen_questions: []\n---\n\n# Owner forwarding of affinity keys\n\n## Purpose\n\nCross-replica owner forwarding of a Codex thread fails today with `bridge_forward_invalid`, because the proxy's own thread selection key starts with a line feed and cannot travel in an HTTP header (Soju06/codex-lb#2655). This capability states what a forward between two replicas must do with that key, and what must stay as it is.\n\n## ADDED Requirements\n\n### Requirement: REQ-lf-key-forward A thread selection key survives an owner forward\n\nWhen an origin replica forwards a request whose affinity key is the proxy's own thread selection key (it starts with a line feed, `\\ncodex-lb-affinity-v1:`), the forward MUST travel to the owner replica over HTTP/1.1, the owner MUST authenticate it, and the key the owner reads MUST equal the origin's key byte for byte. This holds for an anchored forward (`original_request_unanchored` false, legacy primary signature) and for an unanchored one (`original_request_unanchored` true, signature version 2). \"Travels over HTTP/1.1\" is the user's \"真实走本地 HTTP/1.1 线缆\": the origin sends with the HTTP client the proxy uses, and the owner reads with an HTTP server on the same machine.\n\n#### Scenario: Anchored forward of a thread key\n\n- **GIVEN** an origin replica and an owner replica that share the bridge signing key\n- **AND** a thread selection key the proxy made from a `thread-id` header, which starts with a line feed\n- **AND** an anchored forward context, with `original_request_unanchored` false\n- **WHEN** the origin forwards the request to the owner over HTTP/1.1\n- **THEN** the origin sends the forward and does not fail with `bridge_forward_invalid`\n- **AND** the owner authenticates the forward\n- **AND** the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed\n\n#### Scenario: Unanchored forward of a thread key\n\n- **GIVEN** an origin replica and an owner replica that share the bridge signing key\n- **AND** a thread selection key the proxy made from a `thread-id` header, which starts with a line feed\n- **AND** an unanchored forward context, with `original_request_unanchored` true\n- **WHEN** the origin forwards the request to the owner over HTTP/1.1\n- **THEN** the origin sends the forward and does not fail with `bridge_forward_invalid`\n- **AND** the owner authenticates the forward\n- **AND** the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed\n\n### Requirement: REQ-plain-key-unchanged A key that is safe in a header is sent as it is today\n\nAn affinity key without illegal header control characters MUST be sent in `x-codex-bridge-affinity-key` unchanged, so that a replica on the previous version still reads it. \"Illegal\" is what the proxy's forward validation rejects today: a character below 0x20 other than a tab, or 0x7F.\n\n#### Scenario: A plain session key\n\n- **GIVEN** an origin replica and an owner replica that share the bridge signing key\n- **AND** the affinity key `sid-123` of kind `session_header`\n- **WHEN** the origin forwards the request to the owner over HTTP/1.1\n- **THEN** the forward's `x-codex-bridge-affinity-key` header is exactly `sid-123`\n- **AND** the owner authenticates the forward\n- **AND** the affinity key the owner reads is exactly `sid-123`\n\n### Requirement: REQ-other-metadata-fail-closed Other forward metadata with control characters is still refused\n\nForward metadata other than the affinity key MUST still be refused by the origin with `bridge_forward_invalid` when it contains an illegal header control character, and nothing is sent to the owner. The scenario uses the three fields the user named.\n\n#### Scenario: A line feed in the origin instance, the turn state or the affinity kind\n\n- **GIVEN** an origin replica and an owner replica that share the bridge signing key\n- **AND** three forward contexts with the plain affinity key `sid-123`, each with a line feed in one field: the origin instance, the downstream turn state, the original affinity kind\n- **WHEN** the origin tries to forward each of them to the owner\n- **THEN** each attempt fails at the origin with status 400 and code `bridge_forward_invalid`\n- **AND** the owner receives no request\n\n### Requirement: REQ-encoded-key-header The thread key travels in its own header\n\nA thread selection key (the proxy's own key, which starts with a line feed) MUST be carried in the header `x-codex-bridge-affinity-key-b64` as the padded URL-safe Base64 of its UTF-8 bytes, and the forward MUST NOT carry `x-codex-bridge-affinity-key` in that case.\n\n#### Scenario: The wire form of a thread key\n\n- **GIVEN** an origin replica and an owner replica that share the bridge signing key\n- **AND** a thread selection key the proxy made from a `thread-id` header, which starts with a line feed\n- **WHEN** the origin forwards the request to the owner over HTTP/1.1\n- **THEN** the forward's `x-codex-bridge-affinity-key-b64` header is the padded URL-safe Base64 of the key's UTF-8 bytes\n- **AND** the forward carries no `x-codex-bridge-affinity-key` header\n\n### Requirement: REQ-b64-literal-key-unchanged A key that starts with \"b64:\" is an ordinary key\n\nAn affinity key that literally starts with `b64:` and has no illegal header control character MUST be sent in `x-codex-bridge-affinity-key` unchanged and read back unchanged: the text `b64:` has no special meaning on the wire.\n\n#### Scenario: A client key that starts with b64:\n\n- **GIVEN** an origin replica and an owner replica that share the bridge signing key\n- **AND** the affinity key `b64:c2lkLTEyMw==` of kind `turn_state_header`\n- **WHEN** the origin forwards the request to the owner over HTTP/1.1\n- **THEN** the forward's `x-codex-bridge-affinity-key` header is exactly `b64:c2lkLTEyMw==`\n- **AND** the owner authenticates the forward\n- **AND** the affinity key the owner reads is exactly `b64:c2lkLTEyMw==`\n\n### Requirement: REQ-foreign-control-key-rejected Only the proxy's own thread keys are encoded\n\nAn affinity key that contains an illegal header control character and is not the proxy's own thread selection key MUST still be refused by the origin with `bridge_forward_invalid`, as the accepted requirement \"Owner forwarding rejects illegal reconstructed header metadata\" says today.\n\n#### Scenario: A prompt-cache key with a NUL character\n\n- **GIVEN** an origin replica and an owner replica that share the bridge signing key\n- **AND** the affinity key `cache\\x00key` (a NUL character in the middle) of kind `prompt_cache`\n- **WHEN** the origin tries to forward the request to the owner\n- **THEN** the attempt fails at the origin with status 400 and code `bridge_forward_invalid`\n- **AND** the owner receives no request\n\n### Requirement: REQ-malformed-encoded-key A corrupt encoded key is answered with 400\n\nWhen a forward reaches the owner with an `x-codex-bridge-affinity-key-b64` header that is not the padded URL-safe Base64 of valid UTF-8 text, the owner MUST answer 400 with code `bridge_forward_invalid`, never a 500.\n\n#### Scenario: Three corrupt encoded keys\n\n- **GIVEN** an owner replica, and a forward the origin signed for the plain key `sid-123`\n- **AND** three copies of that forward in which `x-codex-bridge-affinity-key` is removed and `x-codex-bridge-affinity-key-b64` is set to `!!!not-base64!!!`, to `/w==` (bytes that are not UTF-8) and to `YQ` (padding missing)\n- **WHEN** each copy is sent to the owner over HTTP/1.1\n- **THEN** the owner answers each with status 400\n- **AND** each answer's error code is `bridge_forward_invalid`\n\n### Requirement: REQ-unsigned-encoded-key-rejected An encoded key the signature does not cover is refused\n\nThe encoded header MUST NOT let anyone give the owner a key the forward's signature does not cover. When a forward signed for one key arrives with the encoded header naming a different key, the owner MUST answer 400 with code `bridge_forward_invalid`.\n\n#### Scenario: A thread key planted on a forward signed for another key\n\n- **GIVEN** an owner replica, and a forward the origin signed for the plain key `sid-123`\n- **AND** a copy of that forward in which `x-codex-bridge-affinity-key` is removed and `x-codex-bridge-affinity-key-b64` holds the encoding of a thread selection key\n- **WHEN** the copy is sent to the owner over HTTP/1.1\n- **THEN** the owner answers with status 400\n- **AND** the answer's error code is `bridge_forward_invalid`\n"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-lf-key-forward",
+      "name": "A thread selection key survives an owner forward",
+      "path": "specs/owner-forward-affinity-key/spec.md",
+      "state": "explicit",
+      "basis": {
+        "source": "plan_thread_key",
+        "kind": "user",
+        "ref": "conversation:2026-12-07-plan-for-issue-2655",
+        "quote": "含前导 `\\n` 的 thread selection key（如 `_codex_backend_identity(...)` 生成的 `\\ncodex-lb-affinity-v1:...`）走跨副本转发（同时覆盖 `original_request_unanchored=False` 与 `True`，以及接收端 `parse_forwarded_request` + `_forwarded_http_bridge_session_key`），真实走本地 HTTP/1.1 线缆往返成功且解码后的 key 与签名全部通过。"
+      },
+      "statement": "When an origin replica forwards a request whose affinity key is the proxy's own thread selection key (it starts with a line feed, `\\ncodex-lb-affinity-v1:`), the forward MUST travel to the owner replica over HTTP/1.1, the owner MUST authenticate it, and the key the owner reads MUST equal the origin's key byte for byte. This holds for an anchored forward (`original_request_unanchored` false, legacy primary signature) and for an unanchored one (`original_request_unanchored` true, signature version 2). \"Travels over HTTP/1.1\" is the user's \"真实走本地 HTTP/1.1 线缆\": the origin sends with the HTTP client the proxy uses, and the owner reads with an HTTP server on the same machine.",
+      "scenarios": [
+        {
+          "name": "Anchored forward of a thread key",
+          "given": [
+            "an origin replica and an owner replica that share the bridge signing key",
+            "a thread selection key the proxy made from a `thread-id` header, which starts with a line feed",
+            "an anchored forward context, with `original_request_unanchored` false"
+          ],
+          "when": [
+            "the origin forwards the request to the owner over HTTP/1.1"
+          ],
+          "then": [
+            "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+            "the owner authenticates the forward",
+            "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed"
+          ]
+        },
+        {
+          "name": "Unanchored forward of a thread key",
+          "given": [
+            "an origin replica and an owner replica that share the bridge signing key",
+            "a thread selection key the proxy made from a `thread-id` header, which starts with a line feed",
+            "an unanchored forward context, with `original_request_unanchored` true"
+          ],
+          "when": [
+            "the origin forwards the request to the owner over HTTP/1.1"
+          ],
+          "then": [
+            "the origin sends the forward and does not fail with `bridge_forward_invalid`",
+            "the owner authenticates the forward",
+            "the affinity key the owner reads equals the origin's key byte for byte, with its leading line feed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-plain-key-unchanged",
+      "name": "A key that is safe in a header is sent as it is today",
+      "path": "specs/owner-forward-affinity-key/spec.md",
+      "state": "explicit",
+      "basis": {
+        "source": "plan_plain_key",
+        "kind": "user",
+        "ref": "conversation:2026-12-07-plan-for-issue-2655",
+        "quote": "普通无控制字符的 affinity key 保持明文透传（不加 `b64:`），兼容旧版接收端"
+      },
+      "statement": "An affinity key without illegal header control characters MUST be sent in `x-codex-bridge-affinity-key` unchanged, so that a replica on the previous version still reads it. \"Illegal\" is what the proxy's forward validation rejects today: a character below 0x20 other than a tab, or 0x7F.",
+      "scenarios": [
+        {
+          "name": "A plain session key",
+          "given": [
+            "an origin replica and an owner replica that share the bridge signing key",
+            "the affinity key `sid-123` of kind `session_header`"
+          ],
+          "when": [
+            "the origin forwards the request to the owner over HTTP/1.1"
+          ],
+          "then": [
+            "the forward's `x-codex-bridge-affinity-key` header is exactly `sid-123`",
+            "the owner authenticates the forward",
+            "the affinity key the owner reads is exactly `sid-123`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-other-metadata-fail-closed",
+      "name": "Other forward metadata with control characters is still refused",
+      "path": "specs/owner-forward-affinity-key/spec.md",
+      "state": "explicit",
+      "basis": {
+        "source": "plan_other_fields",
+        "kind": "user",
+        "ref": "conversation:2026-12-07-plan-for-issue-2655",
+        "quote": "其他转发上下文字段（如 `origin_instance`、`downstream_turn_state`、`original_affinity_kind`）含控制字符时，发送端仍拒绝返回 `bridge_forward_invalid`。"
+      },
+      "statement": "Forward metadata other than the affinity key MUST still be refused by the origin with `bridge_forward_invalid` when it contains an illegal header control character, and nothing is sent to the owner. The scenario uses the three fields the user named.",
+      "scenarios": [
+        {
+          "name": "A line feed in the origin instance, the turn state or the affinity kind",
+          "given": [
+            "an origin replica and an owner replica that share the bridge signing key",
+            "three forward contexts with the plain affinity key `sid-123`, each with a line feed in one field: the origin instance, the downstream turn state, the original affinity kind"
+          ],
+          "when": [
+            "the origin tries to forward each of them to the owner"
+          ],
+          "then": [
+            "each attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+            "the owner receives no request"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-encoded-key-header",
+      "name": "The thread key travels in its own header",
+      "path": "specs/owner-forward-affinity-key/spec.md",
+      "state": "confirmed",
+      "basis": {
+        "source": "agent_wire_design",
+        "kind": "agent",
+        "ref": "conversation:2026-12-07-plan-review",
+        "quote": "Suggestion: carry the proxy's own line-feed keys in a new header, x-codex-bridge-affinity-key-b64, and leave x-codex-bridge-affinity-key exactly as it is today for every other key, so the text \"b64:\" gets no special meaning."
+      },
+      "confirmation": {
+        "by": "DeanOuY",
+        "ref": "conversation:2026-12-08-spec-confirm",
+        "quote": "5 条都同意"
+      },
+      "statement": "A thread selection key (the proxy's own key, which starts with a line feed) MUST be carried in the header `x-codex-bridge-affinity-key-b64` as the padded URL-safe Base64 of its UTF-8 bytes, and the forward MUST NOT carry `x-codex-bridge-affinity-key` in that case.",
+      "scenarios": [
+        {
+          "name": "The wire form of a thread key",
+          "given": [
+            "an origin replica and an owner replica that share the bridge signing key",
+            "a thread selection key the proxy made from a `thread-id` header, which starts with a line feed"
+          ],
+          "when": [
+            "the origin forwards the request to the owner over HTTP/1.1"
+          ],
+          "then": [
+            "the forward's `x-codex-bridge-affinity-key-b64` header is the padded URL-safe Base64 of the key's UTF-8 bytes",
+            "the forward carries no `x-codex-bridge-affinity-key` header"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-b64-literal-key-unchanged",
+      "name": "A key that starts with \"b64:\" is an ordinary key",
+      "path": "specs/owner-forward-affinity-key/spec.md",
+      "state": "confirmed",
+      "basis": {
+        "source": "agent_wire_design",
+        "kind": "agent",
+        "ref": "conversation:2026-12-07-plan-review",
+        "quote": "Suggestion: carry the proxy's own line-feed keys in a new header, x-codex-bridge-affinity-key-b64, and leave x-codex-bridge-affinity-key exactly as it is today for every other key, so the text \"b64:\" gets no special meaning."
+      },
+      "confirmation": {
+        "by": "DeanOuY",
+        "ref": "conversation:2026-12-08-spec-confirm",
+        "quote": "5 条都同意"
+      },
+      "statement": "An affinity key that literally starts with `b64:` and has no illegal header control character MUST be sent in `x-codex-bridge-affinity-key` unchanged and read back unchanged: the text `b64:` has no special meaning on the wire.",
+      "scenarios": [
+        {
+          "name": "A client key that starts with b64:",
+          "given": [
+            "an origin replica and an owner replica that share the bridge signing key",
+            "the affinity key `b64:c2lkLTEyMw==` of kind `turn_state_header`"
+          ],
+          "when": [
+            "the origin forwards the request to the owner over HTTP/1.1"
+          ],
+          "then": [
+            "the forward's `x-codex-bridge-affinity-key` header is exactly `b64:c2lkLTEyMw==`",
+            "the owner authenticates the forward",
+            "the affinity key the owner reads is exactly `b64:c2lkLTEyMw==`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-foreign-control-key-rejected",
+      "name": "Only the proxy's own thread keys are encoded",
+      "path": "specs/owner-forward-affinity-key/spec.md",
+      "state": "confirmed",
+      "basis": {
+        "source": "existing_rejection_rule",
+        "kind": "accepted_spec",
+        "ref": "openspec/specs/sticky-session-operations/spec.md#requirement-owner-forwarding-rejects-illegal-reconstructed-header-metadata",
+        "quote": "If original affinity, downstream turn-state, file-owner, client-IP, origin/target instance, or reservation metadata contains such a character, the proxy MUST fail closed with the structured `bridge_forward_invalid` error instead of sending the owner request."
+      },
+      "confirmation": {
+        "by": "DeanOuY",
+        "ref": "conversation:2026-12-08-spec-confirm",
+        "quote": "5 条都同意"
+      },
+      "statement": "An affinity key that contains an illegal header control character and is not the proxy's own thread selection key MUST still be refused by the origin with `bridge_forward_invalid`, as the accepted requirement \"Owner forwarding rejects illegal reconstructed header metadata\" says today.",
+      "scenarios": [
+        {
+          "name": "A prompt-cache key with a NUL character",
+          "given": [
+            "an origin replica and an owner replica that share the bridge signing key",
+            "the affinity key `cache\\x00key` (a NUL character in the middle) of kind `prompt_cache`"
+          ],
+          "when": [
+            "the origin tries to forward the request to the owner"
+          ],
+          "then": [
+            "the attempt fails at the origin with status 400 and code `bridge_forward_invalid`",
+            "the owner receives no request"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-malformed-encoded-key",
+      "name": "A corrupt encoded key is answered with 400",
+      "path": "specs/owner-forward-affinity-key/spec.md",
+      "state": "confirmed",
+      "basis": {
+        "source": "plan_malformed",
+        "kind": "user",
+        "ref": "conversation:2026-12-07-plan-for-issue-2655",
+        "quote": "接收端收到损坏的 `b64:` Header 或未编码的控制字符/被篡改签名时，返回 400 `bridge_forward_invalid` 而非 500。"
+      },
+      "confirmation": {
+        "by": "DeanOuY",
+        "ref": "conversation:2026-12-08-spec-confirm",
+        "quote": "5 条都同意"
+      },
+      "statement": "When a forward reaches the owner with an `x-codex-bridge-affinity-key-b64` header that is not the padded URL-safe Base64 of valid UTF-8 text, the owner MUST answer 400 with code `bridge_forward_invalid`, never a 500.",
+      "scenarios": [
+        {
+          "name": "Three corrupt encoded keys",
+          "given": [
+            "an owner replica, and a forward the origin signed for the plain key `sid-123`",
+            "three copies of that forward in which `x-codex-bridge-affinity-key` is removed and `x-codex-bridge-affinity-key-b64` is set to `!!!not-base64!!!`, to `/w==` (bytes that are not UTF-8) and to `YQ` (padding missing)"
+          ],
+          "when": [
+            "each copy is sent to the owner over HTTP/1.1"
+          ],
+          "then": [
+            "the owner answers each with status 400",
+            "each answer's error code is `bridge_forward_invalid`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-unsigned-encoded-key-rejected",
+      "name": "An encoded key the signature does not cover is refused",
+      "path": "specs/owner-forward-affinity-key/spec.md",
+      "state": "confirmed",
+      "basis": {
+        "source": "plan_malformed",
+        "kind": "user",
+        "ref": "conversation:2026-12-07-plan-for-issue-2655",
+        "quote": "接收端收到损坏的 `b64:` Header 或未编码的控制字符/被篡改签名时，返回 400 `bridge_forward_invalid` 而非 500。"
+      },
+      "confirmation": {
+        "by": "DeanOuY",
+        "ref": "conversation:2026-12-08-spec-confirm",
+        "quote": "5 条都同意"
+      },
+      "statement": "The encoded header MUST NOT let anyone give the owner a key the forward's signature does not cover. When a forward signed for one key arrives with the encoded header naming a different key, the owner MUST answer 400 with code `bridge_forward_invalid`.",
+      "scenarios": [
+        {
+          "name": "A thread key planted on a forward signed for another key",
+          "given": [
+            "an owner replica, and a forward the origin signed for the plain key `sid-123`",
+            "a copy of that forward in which `x-codex-bridge-affinity-key` is removed and `x-codex-bridge-affinity-key-b64` holds the encoding of a thread selection key"
+          ],
+          "when": [
+            "the copy is sent to the owner over HTTP/1.1"
+          ],
+          "then": [
+            "the owner answers with status 400",
+            "the answer's error code is `bridge_forward_invalid`"
+          ]
+        }
+      ]
+    }
+  ],
+  "impact": {
+    "path": "impact.md",
+    "sha256": "sha256:89af58c27e24a2b65bd9e2b81264880463c669c8fb9f43a47e4730af032e4d66",
+    "entries": [
+      {
+        "entry": "POST /internal/bridge/responses (origin side, HTTPBridgeOwnerClient.stream_responses)",
+        "effect": "changes",
+        "evidence": "app/modules/proxy/http_bridge_forwarding.py:299",
+        "note": "build_owner_forward_headers validates the raw affinity key and refuses the proxy's own line-feed thread key; the key has to be sent in a header-safe form"
+      },
+      {
+        "entry": "POST /internal/bridge/responses (owner side, internal_bridge_responses)",
+        "effect": "changes",
+        "evidence": "app/modules/proxy/http_bridge_forwarding.py:429",
+        "note": "parse_forwarded_request reads the key through a strip and builds the signed context from it; it has to restore the key before any signature is checked"
+      },
+      {
+        "entry": "POST /backend-api/codex/responses with a thread-id header, served by another replica",
+        "effect": "changes",
+        "evidence": "app/modules/proxy/_service/http_bridge/helpers.py:2417",
+        "note": "the thread selection key becomes the bridge session key, and owner_forwarding.py:433 puts it into the forward context"
+      },
+      {
+        "entry": "owner forwards of session-header, turn-state and prompt-cache keys",
+        "effect": "may_affect",
+        "evidence": "app/modules/proxy/http_bridge_forwarding.py:342",
+        "note": "these keys are sent in x-codex-bridge-affinity-key today and must stay byte-identical on the wire"
+      },
+      {
+        "entry": "forwarded session key from raw headers (_forwarded_http_bridge_session_key)",
+        "effect": "may_affect",
+        "evidence": "app/modules/proxy/_service/http_bridge/helpers.py:3289",
+        "note": "second reader of the header; on the real route the headers are stripped first (app/modules/proxy/api.py:1529) and the parsed key is passed in"
+      }
+    ]
+  },
+  "id": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1"
+}

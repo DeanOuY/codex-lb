@@ -1,0 +1,110 @@
+{
+  "commands": [
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "session_header",
+        "affinity_key": "sid-123",
+        "unanchored": true
+      }
+    },
+    {
+      "run": "tamper",
+      "input": {
+        "sign": {
+          "affinity_kind": "session_header",
+          "affinity_key": "sid-123",
+          "unanchored": true
+        },
+        "remove": [
+          "x-codex-bridge-affinity-key"
+        ],
+        "set": {
+          "x-codex-bridge-affinity-key-b64": "!!!not-base64!!!"
+        }
+      },
+      "on_wire": {
+        "absent": [
+          "x-codex-bridge-affinity-key"
+        ],
+        "same_signature_as": 0,
+        "present": {
+          "x-codex-bridge-affinity-key-b64": "!!!not-base64!!!"
+        }
+      }
+    },
+    {
+      "run": "tamper",
+      "input": {
+        "sign": {
+          "affinity_kind": "session_header",
+          "affinity_key": "sid-123",
+          "unanchored": true
+        },
+        "remove": [
+          "x-codex-bridge-affinity-key"
+        ],
+        "set": {
+          "x-codex-bridge-affinity-key-b64": "/w=="
+        }
+      },
+      "on_wire": {
+        "absent": [
+          "x-codex-bridge-affinity-key"
+        ],
+        "same_signature_as": 0,
+        "present": {
+          "x-codex-bridge-affinity-key-b64": "/w=="
+        }
+      }
+    },
+    {
+      "run": "tamper",
+      "input": {
+        "sign": {
+          "affinity_kind": "session_header",
+          "affinity_key": "sid-123",
+          "unanchored": true
+        },
+        "remove": [
+          "x-codex-bridge-affinity-key"
+        ],
+        "set": {
+          "x-codex-bridge-affinity-key-b64": "YQ"
+        }
+      },
+      "on_wire": {
+        "absent": [
+          "x-codex-bridge-affinity-key"
+        ],
+        "same_signature_as": 0,
+        "present": {
+          "x-codex-bridge-affinity-key-b64": "YQ"
+        }
+      }
+    }
+  ],
+  "setup": [
+    0
+  ],
+  "checks": {
+    "c1": {
+      "kind": "owner_answered_status",
+      "commands": [
+        1,
+        2,
+        3
+      ],
+      "status": 400
+    },
+    "c2": {
+      "kind": "owner_answered_code",
+      "commands": [
+        1,
+        2,
+        3
+      ],
+      "code": "bridge_forward_invalid"
+    }
+  }
+}

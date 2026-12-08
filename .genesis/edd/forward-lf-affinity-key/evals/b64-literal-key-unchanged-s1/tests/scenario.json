@@ -1,0 +1,35 @@
+{
+  "commands": [
+    {
+      "run": "forward",
+      "input": {
+        "affinity_kind": "turn_state_header",
+        "affinity_key": "b64:c2lkLTEyMw==",
+        "turn_state": "b64:c2lkLTEyMw==",
+        "unanchored": false
+      }
+    }
+  ],
+  "setup": [],
+  "checks": {
+    "c1": {
+      "kind": "wire_header_is",
+      "command": 0,
+      "header": "x-codex-bridge-affinity-key",
+      "expect": {
+        "literal": "b64:c2lkLTEyMw=="
+      }
+    },
+    "c2": {
+      "kind": "owner_authenticated",
+      "command": 0
+    },
+    "c3": {
+      "kind": "owner_read_key",
+      "command": 0,
+      "expect": {
+        "literal": "b64:c2lkLTEyMw=="
+      }
+    }
+  }
+}

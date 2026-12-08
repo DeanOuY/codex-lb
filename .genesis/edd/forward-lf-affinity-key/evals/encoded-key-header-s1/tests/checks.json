@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "status": "confirmed",
+  "spec_ref": {
+    "id": "forward-lf-affinity-key",
+    "sha256": "sha256:cadcf7a2e85b108bda0ee13a336471829db6185aa61047296c85144475677fb1",
+    "scenario_sha256": "sha256:d5659930b53ce35fa8fb7dcf34b3c8c524be213abbe500ec9d57abf09da36fb2"
+  },
+  "scenario": {
+    "requirement": "REQ-encoded-key-header",
+    "name": "The wire form of a thread key",
+    "manual": []
+  },
+  "dependencies": [
+    {
+      "name": "the network between two replicas",
+      "mode": "simulated",
+      "stand_in": "the service `wire`, an HTTP/1.1 relay that passes each request on unchanged and records it with the owner's answer"
+    },
+    {
+      "name": "what the owner's bridge route calls in production: the client API-key lookup, the durable-bridge anchor lookup, account selection and the upstream Responses call",
+      "mode": "simulated",
+      "stand_in": "code in the kit's replica.py that accepts every forward the route hands on and answers with a two-event stream naming the affinity kind and key it was handed"
+    },
+    {
+      "name": "the bridge signing key both replicas share",
+      "mode": "frozen",
+      "stand_in": "a fixed synthetic key file from the kit, mounted into `main`"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "intent": "REQ-encoded-key-header",
+      "then": "the forward's `x-codex-bridge-affinity-key-b64` header is the padded URL-safe Base64 of the key's UTF-8 bytes",
+      "expect": "the forward's `x-codex-bridge-affinity-key-b64` header is the padded URL-safe Base64 of the key's UTF-8 bytes",
+      "role": "gating"
+    },
+    {
+      "id": "c2",
+      "intent": "REQ-encoded-key-header",
+      "then": "the forward carries no `x-codex-bridge-affinity-key` header",
+      "expect": "the forward carries no `x-codex-bridge-affinity-key` header",
+      "role": "gating",
+      "absence": true
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "encoded-key-without-padding",
+      "origin": "review",
+      "note": "The thread key is forwarded and the owner accepts it, but the `x-codex-bridge-affinity-key-b64` header holds the URL-safe Base64 of the key with the trailing `=` padding cut off; no `x-codex-bridge-affinity-key` header is sent.",
+      "then": "the forward's `x-codex-bridge-affinity-key-b64` header is the padded URL-safe Base64 of the key's UTF-8 bytes",
+      "expect": {
+        "c1": "fail",
+        "c2": "pass"
+      }
+    },
+    {
+      "name": "plain-key-header-also-sent",
+      "origin": "review",
+      "note": "The thread key is forwarded and the owner accepts it, with the correct padded `x-codex-bridge-affinity-key-b64` header, but the forward also carries an `x-codex-bridge-affinity-key` header that holds the key without its leading line feed.",
+      "then": "the forward carries no `x-codex-bridge-affinity-key` header",
+      "expect": {
+        "c1": "pass",
+        "c2": "fail"
+      }
+    }
+  ]
+}
